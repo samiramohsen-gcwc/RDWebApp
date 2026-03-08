@@ -1,0 +1,235 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "cli": {
+    "analytics": false
+  },
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "Template": {
+      "root": "",
+      "sourceRoot": "src",
+      "projectType": "application",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "allowedCommonJsDependencies": [
+              "rtl-detect",
+              "handlebars/dist/cjs/handlebars",
+              "qrcode",
+              "moment-timezone",
+              "moment/min/locales.min"
+            ],
+            "outputPath": "dist",
+            "index": "src/index.html",
+            "main": "src/main.ts",
+            "tsConfig": "src/tsconfig.json",
+            "polyfills": "src/polyfills.ts",
+            "assets": [
+              "src/assets",
+              "src/icon.ico",
+              {
+                "glob": "app.signalr-client.js",
+                "input": "node_modules/app-web-resources/App/Framework/scripts/libs",
+                "output": "/assets/app"
+              },
+              {
+                "glob": "**/*",
+                "input": "./node_modules/dwt/dist",
+                "output": "assets/dwt-resources"
+              }
+
+            ],
+            "styles": [
+              "node_modules/sweetalert2/dist/sweetalert2.css",
+
+              "src/assets/common/styles/flags/css/flag-icons.min.css",
+
+              "src/assets/fonts/fonts-poppins.css",
+              "src/assets/fonts/fonts-roboto.css",
+              "src/assets/fonts/font-noto-kufi-arabic.css",
+
+              "src/assets/metronic/vendors/global/vendors.bundle.css",
+              "src/assets/metronic/plugins/global/plugins.bundle.css",
+              "src/assets/material/material.scss",
+
+              "src/app/shared/core.less",
+              "src/app/shared/layout/layout.less",
+              "src/styles.css"
+            ],
+            "scripts": [
+              "node_modules/moment/min/moment.min.js",
+              "node_modules/@microsoft/signalr/dist/browser/signalr.min.js",
+              "node_modules/sweetalert2/dist/sweetalert2.js",
+              "node_modules/push.js/bin/push.min.js",
+              "src/assets/app-web-resources/app.js",
+              "src/assets/app-web-resources/app.sweet-alert.js",
+              "src/assets/app-web-resources/app.notify.js",
+              "src/assets/canvas-toBlob/canvas-toBlob.js",
+              "node_modules/app-web-resources/App/Framework/scripts/libs/app.moment.js",
+              "src/assets/metronic/vendors/global/vendors.bundle.js",
+            ],
+            "vendorChunk": true,
+            "extractLicenses": false,
+            "buildOptimizer": false,
+            "sourceMap": true,
+            "optimization": false,
+            "namedChunks": true
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                }
+              ]
+            },
+            "staging": {
+              "budgets": [
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.staging.ts"
+                }
+              ]
+            },
+            "hmr": {
+              "budgets": [
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.hmr.ts"
+                }
+              ]
+            }
+          },
+          "defaultConfiguration": ""
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "Template:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "Template:build:production"
+            },
+            "staging": {
+              "browserTarget": "Template:build:staging"
+            },
+            "hmr": {
+              "browserTarget": "Template:build:hmr"
+            }
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "Template:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "src/test.ts",
+            "karmaConfig": "./karma.conf.js",
+            "polyfills": "src/polyfills.ts",
+            "assets": [
+              "src/assets",
+              "src/icon.ico",
+              {
+                "glob": "app.signalr-client.js",
+                "input": "node_modules/app-web-resources/App/Framework/scripts/libs",
+                "output": "/assets/app"
+              }
+            ],
+            "styles": [
+              "node_modules/famfamfam-flags/dist/sprite/famfamfam-flags.css",
+              "node_modules/sweetalert2/dist/sweetalert2.css",
+
+              "src/assets/common/styles/flags/css/flag-icons.min.css",
+
+              "src/assets/fonts/fonts-poppins.css",
+              "src/assets/fonts/fonts-roboto.css",
+              "src/assets/fonts/font-noto-kufi-arabic.css",
+
+              "src/assets/metronic/vendors/global/vendors.bundle.css",
+              "src/assets/material/material.scss",
+
+              "src/app/shared/core.less",
+              "src/app/shared/layout/layout.less",
+              "src/styles.css"
+            ],
+            "scripts": [
+              "node_modules/moment/min/moment.min.js",
+              "node_modules/@microsoft/signalr/dist/browser/signalr.min.js",
+              "node_modules/sweetalert2/dist/sweetalert2.js",
+              "node_modules/push.js/bin/push.min.js",
+              "src/assets/app-web-resources/app.js",
+              "src/assets/app-web-resources/app.sweet-alert.js",
+              "src/assets/app-web-resources/app.notify.js",
+              "src/assets/canvas-toBlob/canvas-toBlob.js",
+              "node_modules/app-web-resources/App/Framework/scripts/libs/app.moment.js",
+              "src/assets/metronic/vendors/global/vendors.bundle.js"
+            ]
+          }
+        }
+      }
+    },
+    "Template-e2e": {
+      "root": "",
+      "sourceRoot": "",
+      "projectType": "application",
+      "architect": {
+        "e2e": {
+          "builder": "@angular-devkit/build-angular:protractor",
+          "options": {
+            "protractorConfig": "./protractor.conf.js",
+            "devServerTarget": "Template:serve"
+          }
+        }
+      }
+    }
+  },
+  "schematics": {
+    "@schematics/angular:component": {
+      "prefix": "app",
+      "style": "css"
+    },
+    "@schematics/angular:directive": {
+      "prefix": "app"
+    }
+  }
+}

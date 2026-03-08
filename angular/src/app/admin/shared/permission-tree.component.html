@@ -1,0 +1,23 @@
+<kendo-treelist #treeList idField="name" itemKey="name"
+                [kendoTreeListHierarchyBinding]="treeData"
+                childrenField="children"
+                kendoTreeListSelectable
+                kendoTreeListExpandable
+                [selectable]="{ mode: 'row', multiple: true, drag: false }"
+                [(expandedKeys)]="expandedKeys"
+                [(selectedItems)]="selectedPermissions"
+                height="300">
+    <kendo-treelist-checkbox-column [width]="40" [checkChildren]="true" >
+    </kendo-treelist-checkbox-column>
+    <kendo-treelist-column [autoSize]="true" field="displayName" title="{{ 'Permissions' | localize }}"
+                           [expandable]="true">
+        <ng-template kendoTreeListCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <i [class]="(hasChildren(dataItem)
+                    ? (isExpanded(dataItem) ? dataItem.expandedIcon: dataItem.collapsedIcon)
+                    : dataItem.singleIcon)" style="margin: 0 5px 0 5px; font-size: initial;"></i>
+            <span [class]="">
+                {{dataItem.displayName}}
+            </span>
+        </ng-template>
+    </kendo-treelist-column>
+</kendo-treelist>

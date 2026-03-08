@@ -1,0 +1,19 @@
+{
+  "remoteServiceBaseUrl": "http://10.1.242.83:8080/template/host",
+  "appBaseUrl": "http://10.1.242.83:8080/template/web",
+  "tmsClientUrl": "https://task.eamana.gov.sa",
+  "localeMappings": [
+    {
+      "from": "pt-BR",
+      "to": "pt"
+    },
+    {
+      "from": "zh-CN",
+      "to": "zh"
+    },
+    {
+      "from": "he-IL",
+      "to": "he"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+<ng-template id="dialogLogDetailRef" #dialogLogDetailRef let-data>
+    <div mat-dialog-title>
+        <div class="d-flex flex-row-fluid justify-content-between">
+            <h2 *ngIf="auditLog.userId">{{"AuditLogDetail" | localize}}</h2>
+            <button (click)="close()" type="button" class="btn btn-icon btn-sm h-20px w-20px" data-dismiss="modal" aria-label="Close">
+                <i class="fa-duotone fa-times fs-2"></i>
+            </button>
+        </div>
+    </div>
+    <div mat-dialog-content class="p-0">
+        <form *ngIf="active" #logDetailForm="ngForm">
+            <mat-tab-group dynamicHeight>
+                <mat-tab [label]="l('UserInformations')">
+                    <div class="row p-7">
+                        <div class="col-md-12">
+
+                            <div class="form-group row mb-0">
+                                <label class="col-lg-3 col-form-label">
+                                    {{"UserName" | localize}}:
+                                </label>
+                                <div class="col-lg-9">
+                                    <span>{{auditLog.userName}}</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group row mb-0">
+                                <label class="col-lg-3 col-form-label">
+                                    {{"IpAddress" | localize}}:
+                                </label>
+                                <div class="col-lg-9">
+                                    <span>{{auditLog.clientIpAddress}}</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group row mb-0">
+                                <label class="col-lg-3 col-form-label">
+                                    {{"Client" | localize}}:
+                                </label>
+                                <div class="col-lg-9">
+                                    <span>{{auditLog.clientName}}</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group row mb-0">
+                                <label class="col-lg-3 col-form-label">
+                                    {{"Browser" | localize}}:
+                                </label>
+                                <div class="col-lg-9">
+                                    <span>{{auditLog.browserInfo}}</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group row mb-0" *ngIf="auditLog.impersonatorUserId">
+                                <label class="col-lg-3 col-form-label">
+                                </label>
+                                <div class="col-lg-9 text-warning">
+                                    <span>{{"AuditLogImpersonatedOperationInfo" | localize}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-tab>
+                <mat-tab [label]="l('ActionInformations')">
+                    <div class="row p-7"  style="height: 52vh;">
+                        <div class="col-md-12">
+                            <div class="form-group row mb-0">
+                                <label class="col-lg-3 col-form-label">
+                                    {{"Service" | localize}}:
+                                </label>
+                                <div class="col-lg-9">
+                                    <span>{{auditLog.serviceName}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group row mb-0">
+                                <label class="col-lg-3 col-form-label">
+                                    {{"Action" | localize}}:
+                                </label>
+                                <div class="col-lg-9">
+                                    <span>{{auditLog.methodName}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group row mb-0">
+                                <label class="col-lg-3 col-form-label">
+                                    {{"Time" | localize}}:
+                                </label>
+                                <div class="col-lg-9">
+                                    <span>{{ getExecutionTime() }} ({{ auditLog.executionTime | momentFormat: 'L LT' }})</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group row mb-0">
+                                <label class="col-lg-3 col-form-label">
+                                    {{"Duration" | localize}}:
+                                </label>
+                                <div class="col-lg-9">
+                                    <span>{{getDurationAsMs()}}</span>
+                                </div>
+                            </div>
+                            <div class="form-group row mb-0">
+                                <label class="col-lg-3 col-form-label">
+                                    {{"Parameters" | localize}}:
+                                </label>
+                                <div class="col-lg-9 alert alert-light">
+                                    <pre lang="js">{{getFormattedParameters()}}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-tab>
+                <mat-tab [label]="l('CustomData')">
+                    <div class="row p-7">
+                        <div class="col-md-12">
+                            <div class="form-group row mb-0">
+                                <label class="col-lg-3 col-form-label">
+                                    {{"None" | localize}}:
+                                </label>
+                                <div *ngIf="auditLog.customData" class="col-lg-9 alert alert-light">
+                                    <pre>{{auditLog.customData}}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-tab>
+                <mat-tab [label]="l('ErrorState')">
+                    <div class="row p-7">
+                        <div class="col-md-12">
+                            <div class="form-group row mb-0">
+                                <label *ngIf="!auditLog.exception" class="col-lg-12 col-form-label">
+                                    <i class="fa fa-check-circle text-success"></i> {{"Success" | localize}}
+                                </label>
+                                <div *ngIf="auditLog.exception" class="col-lg-12 alert alert-light">
+                                    <pre>{{auditLog.exception}}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </form>
+    </div>
+    <div mat-dialog-actions>
+        <button type="button" class="btn btn-sm btn-light-danger"
+                (click)="close()">{{"Close" | localize}}</button>
+    </div>
+</ng-template>

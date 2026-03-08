@@ -1,0 +1,111 @@
+import {Component, Injector, OnInit, ViewEncapsulation, NgZone, Input} from '@angular/core';
+import {AppComponentBase} from '@shared/common/app-component-base';
+import {NotificationServiceProxy, UserNotification} from '@shared/service-proxies/service-proxies';
+import {IFormattedUserNotification, UserNotificationHelper} from './UserNotificationHelper';
+import {forEach as _forEach} from 'lodash-es';
+import {UrlHelper} from '@shared/helpers/UrlHelper';
+
+@Component({
+    templateUrl: './header-notifications.component.html',
+    selector: 'header-notifications',
+    encapsulation: ViewEncapsulation.None,
+})
+export class HeaderNotificationsComponent extends AppComponentBase implements OnInit {
+    notifications: IFormattedUserNotification[] = [];
+    unreadNotificationCount = 0;
+
+    @Input() customStyle = 'btn btn-icon btn-active-light-primary position-relative w-30px h-30px w-md-40px h-md-40px me-2';
+    @Input() iconStyle = 'fa-duotone fs-2 fa-bell-on';
+
+    constructor(
+        injector: Injector,
+        private _notificationService: NotificationServiceProxy,
+        private _userNotificationHelper: UserNotificationHelper,
+        public _zone: NgZone
+    ) {
+        super(injector);
+    }
+
+    ngOnInit(): void {
+        this.loadNotifications();
+        this.registerToEvents();
+    }
+
+    loadNotifications(): void {
+        if (UrlHelper.isInstallUrl(location.href)) {
+            return;
+        }
+
+        this._notificationService.getUserNotifications(undefined, undefined, undefined, 10, 0).subscribe((result) => {
+            this.unreadNotificationCount = result.unreadCount;
+            this.notifications = [];
+            _forEach(result.items, (item: UserNotification) => {
+                this.notifications.push(this._userNotificationHelper.format(<any>item));
+            });
+        });
+    }
+
+    registerToEvents() {
+        let self = this;
+
+        const onNotificationReceived = (userNotification) => {
+            self._userNotificationHelper.show(userNotification);
+            self.loadNotifications();
+        };
+
+        this.subscribeToEvent('app.notifications.received', (userNotification) => {
+            self._zone.run(() => {
+                onNotificationReceived(userNotification);
+            });
+        });
+
+        function onNotificationsRefresh() {
+            self.loadNotifications();
+        }
+
+        this.subscribeToEvent('app.notifications.refresh', () => {
+            self._zone.run(() => {
+                onNotificationsRefresh();
+            });
+        });
+
+        function onNotificationsRead(userNotificationId, success) {
+            for (let i = 0; i < self.notifications.length; i++) {
+                if (self.notifications[i].userNotificationId === userNotificationId) {
+                    self.notifications[i].state = 'READ';
+                    self.notifications[i].isUnread = false;
+                }
+            }
+
+            if (success) {
+                self.unreadNotificationCount -= 1;
+            }
+        }
+
+        this.subscribeToEvent('app.notifications.read', (userNotificationId, success) => {
+            self._zone.run(() => {
+                onNotificationsRead(userNotificationId, success);
+            });
+        });
+    }
+
+    setAllNotificationsAsRead(): void {
+        this._userNotificationHelper.setAllAsRead();
+    }
+
+    openNotificationSettingsModal(): void {
+        this._userNotificationHelper.openSettingsModal();
+    }
+
+    setNotificationAsRead(userNotification: IFormattedUserNotification): void {
+        if (userNotification.state !== 'READ') {
+            this._userNotificationHelper.setAsRead(userNotification.userNotificationId);
+        }
+    }
+
+    gotoUrl(url): void {
+        if (url) {
+            location.href = url;
+        }
+    }
+}

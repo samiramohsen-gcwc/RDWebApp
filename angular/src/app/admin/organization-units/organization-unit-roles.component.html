@@ -1,0 +1,43 @@
+<div class="row">
+    <div class="d-flex justify-content-end mb-3">
+        <button *ngIf="isGranted('Pages.Administration.OrganizationUnits.ManageRoles') && organizationUnit"
+            (click)="openAddRoleModal()" class="btn btn-sm btn-flex btn-light-primary fw-bolder">
+            <i class="fa fa-plus"></i> {{"AddRole" | localize}}
+        </button>
+    </div>
+    <div class="col-12">
+        <div id="OuRolesTable">
+            <!--<Grid-Start>-->
+            <div [busyIf]="gridHelper.isLoading" [hidden]="!organizationUnit">
+                <kendo-grid #dataTable [data]="gridHelper.gridData" [pageSize]="gridHelper.state.take"
+                    [skip]="gridHelper.state.skip" [sort]="gridHelper.state.sort" [sortable]="true"
+                    [pageable]="gridHelper.pagerLiteSettings" (dataStateChange)="getOrganizationUnitRoles($event)"
+                    [loading]="gridHelper.isLoading">
+
+                    <kendo-grid-column width="40" resizable="false" [style]="{'overflow': 'visible'}"
+                        [hidden]="!isGranted('Pages.Administration.OrganizationUnits.ManageRoles')">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <div class="d-flex k-align-items-center k-align-content-center">
+                                <button mat-icon-button (click)="removeRole(dataItem)" class="mat-icon-button-mini">
+                                    <i class="icon-l fa fa-times text-danger" [attr.aria-label]="l('Delete')"></i>
+                                </button>
+                            </div>
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column [title]="l('Role')" field="displayName" width="200">
+                    </kendo-grid-column>
+                    <kendo-grid-column [title]="l('AddedTime')" field="addedTime" width="100">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.addedTime | momentFormat:'L LT'}}
+                        </ng-template>
+                    </kendo-grid-column>
+                </kendo-grid>
+            </div>
+            <!--<Grid-End>-->
+        </div>
+    </div>
+</div>
+
+<div *ngIf="!organizationUnit" class="text-muted">
+    {{"SelectAnOrganizationUnitToSeeRoles" | localize}}
+</div>

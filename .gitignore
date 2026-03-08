@@ -1,0 +1,17 @@
+# See http://help.github.com/ignore-files/ for more about ignoring files.
+
+# IDEs and editors
+.vs/
+obj/
+bin/
+!packages/kendo-licensing/bin/
+aspnet-core/src/Template.Web.Host/App_Data/Logs/
+aspnet-core/src/Template.Web.Mvc/App_Data/Logs/
+aspnet-core/src/Template.Migrator/Logs/Logs.txt
+/aspnet-core/build/outputs
+/aspnet-core/src/Template.Web.Host/wwwroot/category/
+/aspnet-core/src/Template.Web.Host/wwwroot/images/
+/angular/node_modules_bak
+db-data/
+/aspnet-core/src/Template.Web.Host/Images/
+/aspnet-core/src/Template.Web.Host/wwwroot/files/

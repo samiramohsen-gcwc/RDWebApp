@@ -1,0 +1,567 @@
+<div [@routerTransition]>
+    <sub-header [title]="'Settings' | localize" [description]="'SettingsHeaderInfo' | localize">
+        <div role="actions">
+            <button class="btn btn-sm btn-flex btn-light-primary fw-bolder" (click)="saveAll()">
+                <i class="fa-duotone fa-save"></i>{{"SaveAll" | localize}}
+            </button>
+        </div>
+    </sub-header>
+
+    <div id="kt_content_container" class="container-fluid">
+        <div class="card shadow-md">
+            <div class="card-body p-0">
+                <mat-tab-group dynamicHeight *ngIf="settings">
+                    <mat-tab *ngIf="true" label="{{'UserManagement' | localize}}">
+                        <div class="p-7">
+                            <div class="form">
+                                <h5>{{"FormBasedRegistration" | localize}}</h5>
+                                <div class="checkbox-list">
+                                    <div class="form-group">
+                                        <label for="Setting_AllowSelfRegistration"
+                                               class="form-check form-check-custom form-check-solid">
+                                            <input id="Setting_AllowSelfRegistration" class="form-check-input me-2"
+                                                   type="checkbox"
+                                                   name="AllowSelfRegistration"
+                                                   [(ngModel)]="settings.userManagement.allowSelfRegistration">
+                                            <span></span>
+                                            {{"AllowUsersToRegisterThemselves" | localize}}
+                                        </label>
+                                        <span class="form-text text-muted">{{"AllowUsersToRegisterThemselves_Hint" | localize}}</span>
+                                    </div>
+                                    <div class="form-group" [hidden]="!settings.userManagement.allowSelfRegistration">
+                                        <label for="Setting_IsNewRegisteredUserActiveByDefault"
+                                               class="form-check form-check-custom form-check-solid"
+                                               style="margin-bottom: 0">
+                                            <input id="Setting_IsNewRegisteredUserActiveByDefault" type="checkbox"
+                                                   class="form-check-input me-2"
+                                                   name="IsNewRegisteredUserActiveByDefault"
+                                                   [(ngModel)]="settings.userManagement.isNewRegisteredUserActiveByDefault">
+                                            <span></span>
+                                            {{"NewRegisteredUsersIsActiveByDefault" | localize}}
+                                        </label>
+                                        <span
+                                                class="form-text text-muted">{{"NewRegisteredUsersIsActiveByDefault_Hint" | localize}}</span>
+                                    </div>
+                                    <div class="form-group mb-5"
+                                         [hidden]="!settings.userManagement.allowSelfRegistration">
+                                        <label for="Setting_UseCaptchaOnRegistration"
+                                               class="form-check form-check-custom form-check-solid">
+                                            <input id="Setting_UseCaptchaOnRegistration" type="checkbox"
+                                                   class="form-check-input me-2" name="UseCaptchaOnRegistration"
+                                                   [(ngModel)]="settings.userManagement.useCaptchaOnRegistration">
+                                            <span></span>
+                                            {{"UseCaptchaOnRegistration" | localize}}
+                                        </label>
+                                    </div>
+                                    <div class="form-group" [hidden]="!settings.userManagement.allowSelfRegistration">
+                                        <label for="Setting_UseCaptchaOnLogin"
+                                               class="form-check form-check-custom form-check-solid">
+                                            <input id="Setting_UseCaptchaOnLogin" type="checkbox"
+                                                   class="form-check-input me-2" name="UseCaptchaOnLogin"
+                                                   [(ngModel)]="settings.userManagement.useCaptchaOnLogin">
+                                            <span></span>
+                                            {{"UseCaptchaOnLogin" | localize}}
+                                        </label>
+                                    </div>
+                                    <h5>{{"CookieConsent" | localize}}</h5>
+                                    <label for="Settings_IsCookieConsentEnabled"
+                                           class="form-check form-check-custom form-check-solid">
+                                        <input id="Settings_IsCookieConsentEnabled" type="checkbox"
+                                               class="form-check-input me-2" name="IsCookieConsentEnabled"
+                                               [(ngModel)]="settings.userManagement.isCookieConsentEnabled">
+                                        <span></span>
+                                        {{"IsCookieConsentEnabled" | localize}}
+                                    </label>
+                                    <h5>{{"SessionTimeOut" | localize}}</h5>
+                                    <label for="Setting_IsSessionTimeOutEnabled"
+                                           class="form-check form-check-custom form-check-solid mb-2">
+                                        <input id="Setting_IsSessionTimeOutEnabled" type="checkbox"
+                                               class="form-check-input me-2" name="IsEnabled"
+                                               [(ngModel)]="settings.userManagement.sessionTimeOutSettings.isEnabled">
+                                        <span></span>
+                                        {{"IsSessionTimeOutEnabled" | localize}}
+                                    </label>
+                                    <label *ngIf="settings.userManagement.sessionTimeOutSettings.isEnabled"
+                                           for="Setting_ShowLockScreenWhenTimedOut"
+                                           class="form-check form-check-custom form-check-solid">
+                                        <input id="Setting_ShowLockScreenWhenTimedOut" type="checkbox"
+                                               class="form-check-input me-2" name="IsEnabled"
+                                               [(ngModel)]="settings.userManagement.sessionTimeOutSettings.showLockScreenWhenTimedOut">
+                                        <span></span>
+                                        {{"ShowLockScreenWhenTimedOut" | localize}}
+                                    </label>
+                                    <div class="form-group"
+                                         *ngIf="settings.userManagement.sessionTimeOutSettings.isEnabled">
+                                        <label for="Setting_SessionTimeOutSecond">{{"SessionTimeOutSecond" | localize}}</label>
+                                        <input id="Setting_SessionTimeOutSecond" type="number" name="TimeOutSecond"
+                                               class="form-control form-control-sm" min="1"
+                                               [ngClass]="{'edited':settings.userManagement.sessionTimeOutSettings.timeOutSecond}"
+                                               [(ngModel)]="settings.userManagement.sessionTimeOutSettings.timeOutSecond">
+                                    </div>
+                                    <div class="form-group"
+                                         *ngIf="settings.userManagement.sessionTimeOutSettings.isEnabled">
+                                        <label
+                                                for="Setting_ShowTimeOutNotificationSecond">{{"ShowTimeOutNotificationSecond" | localize}}</label>
+                                        <input id="Setting_ShowTimeOutNotificationSecond" type="number"
+                                               name="ShowTimeOutNotificationSecond" class="form-control form-control-sm"
+                                               min="1"
+                                               [ngClass]="{'edited':settings.userManagement.sessionTimeOutSettings.showTimeOutNotificationSecond}"
+                                               [(ngModel)]="settings.userManagement.sessionTimeOutSettings.showTimeOutNotificationSecond">
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="settings.ldap.isModuleEnabled">
+                                <h5 class="mt-4">{{"LdapSettings" | localize}}</h5>
+                                <label for="Setting_LdapIsEnabled"
+                                       class="form-check form-check-custom form-check-solid">
+                                    <input id="Setting_LdapIsEnabled" type="checkbox" name="LdapIsEnabled"
+                                           class="form-check-input me-2" [(ngModel)]="settings.ldap.isEnabled">
+                                    <span></span>
+                                    {{"EnableLdapAuthentication" | localize}}
+                                </label>
+                                <div class="form-group mb-5" [hidden]="!settings.ldap.isEnabled">
+                                    <label for="LdapDomainName">{{"DomainName" | localize}}</label>
+                                    <input id="LdapDomainName" type="text" name="LdapDomainName"
+                                           class="form-control form-control-sm"
+                                           [(ngModel)]="settings.ldap.domain" maxlength="128">
+                                </div>
+                                <div class="form-group mb-5" [hidden]="!settings.ldap.isEnabled">
+                                    <label for="LdapUserName">{{"UserName" | localize}}</label>
+                                    <input id="LdapUserName" type="text" name="LdapUserName"
+                                           class="form-control form-control-sm"
+                                           [(ngModel)]="settings.ldap.userName" maxlength="128">
+                                </div>
+                                <div class="form-group mb-5" [hidden]="!settings.ldap.isEnabled">
+                                    <label for="LdapPassword">{{"Password" | localize}}</label>
+                                    <input id="LdapPassword" type="password" name="LdapPassword"
+                                           class="form-control form-control-sm"
+                                           [(ngModel)]="settings.ldap.password" maxlength="128">
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="mt-4">{{"OtherSettings" | localize}}</h5>
+                                <label for="Setting_IsEmailConfirmationRequiredForLogin"
+                                       class="form-check form-check-custom form-check-solid">
+                                    <input id="Setting_IsEmailConfirmationRequiredForLogin" type="checkbox"
+                                           class="form-check-input me-2" name="IsEmailConfirmationRequiredForLogin"
+                                           [(ngModel)]="settings.userManagement.isEmailConfirmationRequiredForLogin">
+                                    <span></span>
+                                    {{"EmailConfirmationRequiredForLogin" | localize}}
+                                </label>
+                                <h5>{{"Profile" | localize}}</h5>
+                                <label for="Setting_AllowUsingGravatarProfilePicture"
+                                       class="form-check form-check-custom form-check-solid">
+                                    <input id="Setting_AllowUsingGravatarProfilePicture" type="checkbox"
+                                           name="AllowUsingGravatarProfilePicture"
+                                           class="form-check-input me-2"
+                                           [(ngModel)]="settings.userManagement.allowUsingGravatarProfilePicture">
+                                    <span></span>
+                                    {{"AllowUsingGravatarProfilePicture" | localize}}
+                                </label>
+                            </div>
+                        </div>
+                    </mat-tab>
+                    <mat-tab label="{{ 'EmailSmtp' | localize }}"
+                             *ngIf="!isMultiTenancyEnabled || appSession.application.allowTenantsToChangeEmailSettings">
+                        <div class="p-7">
+                            <div class="mb-5 m-form__group" *ngIf="isMultiTenancyEnabled">
+                                <label for="Settings_UseHostDefaultEmailSettings"
+                                       class="form-check form-check-custom form-check-solid form-check-sm py-1">
+                                    <input
+                                            id="Settings_UseHostDefaultEmailSettings"
+                                            type="checkbox"
+                                            name="UseHostDefaultEmailSettings"
+                                            [(ngModel)]="settings.email.useHostDefaultEmailSettings"
+                                            class="form-check-input"
+                                    />
+                                    <span class="form-check-label">
+                                        {{ 'UseHostDefaultEmailSettings' | localize }}
+                                    </span>
+                                </label>
+                            </div>
+                            <div [hidden]="settings.email.useHostDefaultEmailSettings">
+                                <form class="form" #emailSmtpSettingsForm="ngForm" method="post">
+                                    <div class="mb-5">
+                                        <label class="form-label" for="DefaultFromAddress">{{ 'DefaultFromAddress' | localize }}</label>
+                                        <input id="DefaultFromAddress"
+                                               type="email"
+                                               name="DefaultFromAddress"
+                                               #defaultFromAddressInput="ngModel"
+                                               class="form-control form-control-sm"
+                                               [ngClass]="{ edited: settings.email.defaultFromAddress }"
+                                               [(ngModel)]="settings.email.defaultFromAddress"
+                                               maxlength="128"
+                                               email/>
+                                        <validation-messages [formCtrl]="defaultFromAddressInput"></validation-messages>
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="form-label" for="DefaultFromDisplayName">
+                                            {{ 'DefaultFromDisplayName' | localize }}
+                                        </label>
+                                        <input id="DefaultFromDisplayName"
+                                               type="text"
+                                               name="DefaultFromDisplayName"
+                                               class="form-control form-control-sm"
+                                               [ngClass]="{ edited: settings.email.defaultFromDisplayName }"
+                                               [(ngModel)]="settings.email.defaultFromDisplayName"
+                                               maxlength="128"/>
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="form-label" for="SmtpHost">{{ 'SmtpHost' | localize }}</label>
+                                        <input id="SmtpHost"
+                                               type="text"
+                                               name="SmtpHost"
+                                               class="form-control form-control-sm"
+                                               [ngClass]="{ edited: settings.email.smtpHost }"
+                                               [(ngModel)]="settings.email.smtpHost"
+                                               maxlength="64"/>
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="form-label" for="SmtpPort">{{ 'SmtpPort' | localize }}</label>
+                                        <input id="SmtpPort"
+                                               type="number"
+                                               name="SmtpPort"
+                                               class="form-control form-control-sm"
+                                               [ngClass]="{ edited: settings.email.smtpPort }"
+                                               [(ngModel)]="settings.email.smtpPort"
+                                               maxlength="5"/>
+                                    </div>
+                                </form>
+                                <label  for="Settings_SmtpEnableSsl"
+                                       class="form-check form-check-custom form-check-solid form-check-sm py-1">
+                                    <input id="Settings_SmtpEnableSsl"
+                                           type="checkbox"
+                                           name="SmtpEnableSsl"
+                                           [(ngModel)]="settings.email.smtpEnableSsl"
+                                           class="form-check-input"/>
+                                    <span class="form-check-label">
+                                        {{ 'UseSsl' | localize }}
+                                    </span>
+                                </label>
+                                <label for="Settings_SmtpUseDefaultCredentials"
+                                       class="form-check form-check-custom form-check-solid form-check-sm py-1">
+                                    <input id="Settings_SmtpUseDefaultCredentials"
+                                           type="checkbox"
+                                           name="SmtpUseDefaultCredentials"
+                                           [(ngModel)]="settings.email.smtpUseDefaultCredentials"
+                                           class="form-check-input"/>
+                                    <span class="form-check-label">
+                                        {{ 'UseDefaultCredentials' | localize }}
+                                    </span>
+                                </label>
+                                <div class="mb-5" [hidden]="settings.email.smtpUseDefaultCredentials">
+                                    <label class="form-label" for="SmtpDomainName">{{ 'DomainName' | localize }}</label>
+                                    <input id="SmtpDomainName"
+                                           type="text"
+                                           name="SmtpDomainName"
+                                           class="form-control form-control-sm"
+                                           [ngClass]="{ edited: settings.email.smtpDomain }"
+                                           [(ngModel)]="settings.email.smtpDomain"
+                                           maxlength="128"/>
+                                </div>
+                                <div class="mb-5" [hidden]="settings.email.smtpUseDefaultCredentials">
+                                    <label class="form-label" for="SmtpUserName">{{ 'UserName' | localize }}</label>
+                                    <input id="SmtpUserName"
+                                           type="text"
+                                           name="SmtpUserName"
+                                           class="form-control form-control-sm"
+                                           [ngClass]="{ edited: settings.email.smtpUserName }"
+                                           [(ngModel)]="settings.email.smtpUserName"
+                                           maxlength="128"/>
+                                </div>
+                                <div class="mb-5"
+                                     *ngIf="!setRandomPassword"
+                                     [hidden]="settings.email.smtpUseDefaultCredentials">
+                                    <label class="form-label" for="SmtpPassword">{{ 'Password' | localize }}</label>
+                                    <input id="SmtpPassword"
+                                           type="password"
+                                           name="SmtpPassword"
+                                           class="form-control form-control-sm"
+                                           [ngClass]="{ edited: settings.email.smtpPassword }"
+                                           [(ngModel)]="settings.email.smtpPassword"
+                                           maxlength="128"/>
+                                </div>
+                            </div>
+                            <hr/>
+                            <h5 class="mt-5">{{ 'TestEmailSettingsHeader' | localize }}</h5>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <form class="form" #emailSmtpSettingsTestForm="ngForm">
+                                        <div class="mb-5">
+                                            <input type="email"
+                                                   name="testEmailAddress"
+                                                   #testEmailAddressInput="ngModel"
+                                                   class="form-control form-control-sm"
+                                                   [ngClass]="{ edited: testEmailAddress }"
+                                                   [(ngModel)]="testEmailAddress"
+                                                   maxlength="256"
+                                                   email/>
+                                            <validation-messages
+                                                    [formCtrl]="testEmailAddressInput"></validation-messages>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="mb-5 col-md-2">
+                                    <button class="btn btn-light-primary btn-sm"
+                                            type="button"
+                                            (click)="sendTestEmail()"
+                                            [disabled]="!emailSmtpSettingsTestForm.form.valid">
+                                        {{ 'SendTestEmail' | localize }}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-tab>
+                    <mat-tab *ngIf="enabledSocialLoginSettings && enabledSocialLoginSettings.length"
+                             label="{{ 'ExternalLoginSettings' | localize }}">
+                        <div class="p-7">
+                            <div *ngIf="isSocialLoginEnabled('Google')">
+                                <hr/>
+                                <h5 class="mt-5">Google</h5>
+                                <label for="Settings_Google_UseHostSettings"
+                                       class="form-check form-check-custom form-check-solid form-check-sm py-1">
+                                    <input
+                                            id="Settings_Google_UseHostSettings"
+                                            class="form-check-input"
+                                            type="checkbox"
+                                            name="Settings_Google_UseHostSettings"
+                                            [(ngModel)]="useGoogleHostSettings"
+                                            (change)="clearGoogleSettings()"
+                                    />
+                                    <span class="form-check-label">
+                                        {{ 'UseHostSettings' | localize }}
+                                    </span>
+                                </label>
+                                <div *ngIf="!useGoogleHostSettings" class="mt-3">
+                                    <label for="Settings_Google_IsDeactivated"
+                                           class="form-check form-check-custom py-1">
+                                        <input
+                                                id="Settings_Google_IsDeactivated"
+                                                class="form-check-input"
+                                                type="checkbox"
+                                                name="Settings_Google_IsDeactivated"
+                                                [(ngModel)]="this.settings.externalLoginProviderSettings.google_IsDeactivated"/>
+                                        <span class="form-check-label">
+                                            {{ 'Deactivate' | localize }}
+                                        </span>
+                                    </label>
+                                    <span class="form-text text-muted">
+                                        {{ 'SocialLoginDeactivate_Description' | localize }}
+                                    </span>
+                                    <div class="mb-5 mt-3">
+                                        <label class="form-label"
+                                               for="Setting_Google_ClientId">{{ 'ClientId' | localize }}*</label>
+                                        <input id="Setting_Google_ClientId"
+                                               type="text"
+                                               class="form-control form-control-sm"
+                                               [(ngModel)]="settings.externalLoginProviderSettings.google.clientId"/>
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="form-label">{{ 'ClientSecret' | localize }}*</label>
+                                        <password-input-with-show-button
+                                                [(data)]="settings.externalLoginProviderSettings.google.clientSecret"></password-input-with-show-button>
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="form-label" for="Setting_Google_UserInfoEndpoint">
+                                            {{ 'UserInfoEndpoint' | localize }} *
+                                        </label>
+                                        <input id="Setting_Google_UserInfoEndpoint"
+                                               type="text"
+                                               class="form-control form-control-sm"
+                                               [(ngModel)]="settings.externalLoginProviderSettings.google.userInfoEndpoint"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="isSocialLoginEnabled('WsFederation')" class="mb-4">
+                                <hr/>
+                                <h5 class="mt-5">WsFederation</h5>
+                                <label for="Settings_WsFederation_UseHostSettings"
+                                       class="form-check form-check-custom form-check-solid form-check-sm py-1">
+                                    <input
+                                            id="Settings_WsFederation_UseHostSettings"
+                                            class="form-check-input"
+                                            type="checkbox"
+                                            name="Settings_WsFederation_UseHostSettings"
+                                            [(ngModel)]="useWsFederationHostSettings"
+                                            (change)="clearWsFederationSettings()"
+                                    />
+                                    <span class="form-check-label">
+                                        {{ 'UseHostSettings' | localize }}
+                                    </span>
+                                </label>
+                                <div [class.d-none]="useWsFederationHostSettings" class="mt-3">
+                                    <label for="Settings_WsFederation_IsDeactivated"
+                                           class="form-check form-check-custom form-check-solid form-check-sm py-1">
+                                        <input
+                                                id="Settings_WsFederation_IsDeactivated"
+                                                class="form-check-input"
+                                                type="checkbox"
+                                                name="Settings_WsFederation_IsDeactivated"
+                                                [(ngModel)]="
+                                                this.settings.externalLoginProviderSettings.wsFederation_IsDeactivated
+                                            "
+                                        />
+                                        <span class="form-check-label">
+                                            {{ 'Deactivate' | localize }}
+                                        </span>
+                                    </label>
+                                    <span class="form-text text-muted">
+                                        {{ 'SocialLoginDeactivate_Description' | localize }}
+                                    </span>
+                                    <div class="mb-5 mt-3">
+                                        <label class="form-label"
+                                               for="Setting_WsFederation_ClientId">{{ 'ClientId' | localize }}</label>
+                                        <input
+                                                id="Setting_WsFederation_ClientId"
+                                                type="text"
+                                                class="form-control form-control-sm"
+                                                [(ngModel)]="settings.externalLoginProviderSettings.wsFederation.clientId"
+                                        />
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="form-label"
+                                               for="Setting_WsFederation_Tenant">{{ 'Tenant' | localize }}</label>
+                                        <input
+                                                id="Setting_WsFederation_Tenant"
+                                                type="text"
+                                                class="form-control form-control-sm"
+                                                [(ngModel)]="settings.externalLoginProviderSettings.wsFederation.tenant"
+                                        />
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="form-label" for="Setting_WsFederation_MetaDataAddress">
+                                            {{ 'MetaDataAddress' | localize }}
+                                        </label>
+                                        <input
+                                                id="Setting_WsFederation_MetaDataAddress"
+                                                type="text"
+                                                class="form-control form-control-sm"
+                                                [(ngModel)]="
+                                                settings.externalLoginProviderSettings.wsFederation.metaDataAddress
+                                            "
+                                        />
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="form-label"
+                                               for="Setting_WsFederation_Wtrealm">{{ 'Wtrealm' | localize }}</label>
+                                        <input
+                                                id="Setting_WsFederation_Wtrealm"
+                                                type="text"
+                                                class="form-control form-control-sm"
+                                                [(ngModel)]="settings.externalLoginProviderSettings.wsFederation.wtrealm"
+                                        />
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="form-label"
+                                               for="Setting_WsFederation_Authority">{{ 'Authority' | localize }}</label>
+                                        <input
+                                                id="Setting_WsFederation_Authority"
+                                                type="text"
+                                                class="form-control form-control-sm"
+                                                [(ngModel)]="settings.externalLoginProviderSettings.wsFederation.authority"
+                                        />
+                                    </div>
+                                    <key-value-list-manager
+                                        #wsFederationClaimsMappingManager
+                                        [header]="l('ClaimsMapping')"
+                                        [keyPlaceHolder]="l('ClaimKey')"
+                                        [valuePlaceHolder]="l('ClaimValue')"
+                                        [items]="wsFederationClaimMappings"
+                                    ></key-value-list-manager>
+                                </div>
+                            </div>
+                            <div *ngIf="isSocialLoginEnabled('OpenId')">
+                                <hr/>
+                                <h5 class="mt-5">OpenIdConnect</h5>
+                                <label for="Settings_OpenIdConnect_UseHostSettings"
+                                       class="form-check form-check-custom form-check-solid form-check-sm py-1">
+                                    <input id="Settings_OpenIdConnect_UseHostSettings"
+                                           class="form-check-input"
+                                           type="checkbox"
+                                           name="Settings_OpenIdConnect_UseHostSettings"
+                                           [(ngModel)]="useOpenIdConnectHostSettings"
+                                           (change)="clearOpenIdSettings()"/>
+                                    <span class="form-check-label">
+                                            {{ 'UseHostSettings' | localize }}
+                                    </span>
+                                </label>
+                                <div [class.d-none]="useOpenIdConnectHostSettings" class="mt-3">
+                                    <label for="Settings_OpenIdConnect_IsDeactivated"
+                                           class="form-check form-check-custom form-check-solid form-check-sm py-1">
+                                        <input id="Settings_OpenIdConnect_IsDeactivated"
+                                               class="form-check-input"
+                                               type="checkbox"
+                                               name="Settings_OpenIdConnect_IsDeactivated"
+                                               [(ngModel)]="this.settings.externalLoginProviderSettings.openIdConnect_IsDeactivated"/>
+                                        <span class="form-check-label">
+                                            {{ 'Deactivate' | localize }}
+                                        </span>
+                                    </label>
+                                    <span class="form-text text-muted">
+                                        {{ 'SocialLoginDeactivate_Description' | localize }}
+                                    </span>
+                                    <div class="mb-5 mt-3">
+                                        <label class="form-label"
+                                               for="Setting_OpenIdConnect_ClientId">{{ 'ClientId' | localize }}</label>
+                                        <input id="Setting_OpenIdConnect_ClientId"
+                                               type="text"
+                                               class="form-control form-control-sm"
+                                               [(ngModel)]="settings.externalLoginProviderSettings.openIdConnect.clientId"/>
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="form-label" for="Setting_OpenIdConnect_ClientSecret">
+                                            {{ 'ClientSecret' | localize }}
+                                        </label>
+                                        <input id="Setting_OpenIdConnect_ClientSecret"
+                                               type="text"
+                                               class="form-control form-control-sm"
+                                               [(ngModel)]="settings.externalLoginProviderSettings.openIdConnect.clientSecret"/>
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="form-label" for="Setting_OpenIdConnect_Authority">
+                                            {{ 'Authority' | localize }}
+                                        </label>
+                                        <input id="Setting_OpenIdConnect_Authority"
+                                               type="text"
+                                               class="form-control form-control-sm"
+                                               [(ngModel)]="settings.externalLoginProviderSettings.openIdConnect.authority"/>
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="form-label"
+                                               for="Setting_OpenIdConnect_LoginUrl">{{ 'LoginUrl' | localize }}</label>
+                                        <input
+                                                id="Setting_OpenIdConnect_LoginUrl"
+                                                type="text"
+                                                class="form-control form-control-sm"
+                                                [(ngModel)]="settings.externalLoginProviderSettings.openIdConnect.loginUrl"
+                                        />
+                                    </div>
+                                    <label for="Setting_OpenIdConnect_ValidateIssuer"
+                                           class="checkbox mb-3"
+                                           style="margin-bottom: 0">
+                                        <input id="Setting_OpenIdConnect_ValidateIssuer"
+                                               class="form-check-input"
+                                               type="checkbox"
+                                               name="AllowSelfRegistration"
+                                               [(ngModel)]="
+                                                settings.externalLoginProviderSettings.openIdConnect.validateIssuer"/>
+                                        <span class="form-check-label">
+                                            {{ 'ValidateIssuer' | localize }}
+                                        </span>
+                                    </label>
+                                    <key-value-list-manager
+                                        #openIdConnectClaimsMappingManager
+                                        [header]="l('ClaimsMapping')"
+                                        [keyPlaceHolder]="l('ClaimKey')"
+                                        [valuePlaceHolder]="l('ClaimValue')"
+                                        [items]="openIdConnectClaimMappings">
+                                    </key-value-list-manager>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-tab>
+                </mat-tab-group>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,61 @@
+# version: '3'
+
+# services:
+#   # db:
+#   #   build: ./postdb
+#   #   environment:
+#   #     - POSTGRES_PASSWORD=postgres
+#   #   ports:
+#   #     - 5432:5432
+  
+#   # api:
+#   #   build:
+#   #     context: .
+#   #     dockerfile: ./aspnet-core/Dockerfile
+#   #   restart: always
+#   #   ports:
+#   #     - 44311:44311
+
+#   front:
+#     build:
+#       context: .
+#       dockerfile: ./angular//Dockerfile
+#     ports:
+#       - 4200:4200
+#       # - 443:443
+#     # restart: always
+#     # volumes:
+#     #   - ./front/nginx/conf/:/etc/nginx/conf.d/:ro
+#     #   - /var/www/certbot:/var/www/certbot/:ro
+#     #   - /etc/letsencrypt/:/etc/nginx/ssl/:ro
+#     # depends_on:
+#     #   - api
+
+
+services:
+
+# sqlserver:
+#   image: mcr.microsoft.com/mssql/server:2022-latest
+#   environment:
+#     SA_PASSWORD: "P@ssw0rd"
+#     ACCEPT_EULA: "Y"
+#   ports:
+#     - "1433:1433"
+
+  backend:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development     
+      # ConnectionStrings__Default: "Server=host.docker.internal,1433;Database=NewPortalDb;User Id=sa;Password=P@ssw0rd;TrustServerCertificate=True;"
+      ConnectionStrings__Default: "Server=host.docker.internal,1433;Database=RDSysApp;User Id=sa;Password=SMA_sa_P@$$w0rd;TrustServerCertificate=True;"
+
+    restart: always
+    ports:
+      - "44301:80"
+
+  frontend:
+    build:
+      args:
+        CONFIGURATION: development
+    restart: always
+    ports:
+      - "4200:80"

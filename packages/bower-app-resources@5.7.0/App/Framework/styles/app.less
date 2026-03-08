@@ -1,0 +1,41 @@
+﻿@import "app.mixings.less";
+
+// COMMON STYLES //////////////////////////////////////////////////////////////
+
+.app-clickable {
+    cursor: pointer;
+}
+
+// Docking
+
+.app-dock-top {
+    .app-dock(top);
+}
+
+.app-dock-right {
+    .app-dock(right);
+}
+
+.app-dock-bottom {
+    .app-dock(bottom);
+}
+
+.app-dock-left {
+    .app-dock(left);
+}
+
+//Busy indicator
+
+.app-busy-indicator {
+
+}
+
+.app-busy-indicator-small {
+    width: 36px;
+    height: 36px;
+
+    &.app-dock-left, 
+    &.app-dock-right {
+        height: auto;
+    }
+}

@@ -1,0 +1,58 @@
+<div class="hover-scroll-overlay-y my-5 my-lg-5"
+     id="kt_aside_menu_wrapper"
+     data-kt-scroll="true"
+     data-kt-scroll-activate="{default: false, lg: true}"
+     data-kt-scroll-height="auto"
+     data-kt-scroll-dependencies="#kt_aside_logo, #kt_aside_footer"
+     data-kt-scroll-wrappers="#kt_aside_menu"
+     data-kt-scroll-offset="0">
+    <div class="menu menu-column menu-title-gray-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500"
+         id="#kt_aside_menu"
+         data-kt-menu="true"
+         data-kt-menu-expand="false">
+        <ng-container *ngFor="let item of menuItems">
+            <ng-container *ngTemplateOutlet="sidebarInner; context: { item: item }"></ng-container>
+        </ng-container>
+    </div>
+</div>
+
+<ng-template #sidebarInner let-item="item">
+    <div *ngIf="!item.route && item.children && showMenuItem(item)"
+         data-kt-menu-trigger="click"
+         routerLinkActive="here show"
+         class="menu-item menu-accordion">
+            <span class="menu-link">
+                <span class="menu-icon">
+                    <i class="{{ item.icon }}"></i>
+                </span>
+                <span class="menu-title">
+                    {{ item.label  | localize}}
+                </span>
+                <span class="menu-arrow"></span>
+            </span>
+        <div class="menu-sub menu-sub-accordion menu-active-bg" routerLinkActive="menu-active-bg">
+            <ng-container *ngFor="let item of item.children">
+                <ng-container *ngTemplateOutlet="sidebarInner; context: { item: item }"></ng-container>
+            </ng-container>
+        </div>
+    </div>
+    <div *ngIf="showMenuItem(item)" class="menu-item">
+        <a data-kt-menu-trigger="click"
+           *ngIf="item.route" class="menu-link" [routerLink]="item.route" routerLinkActive="active">
+            <span class="menu-icon">
+                <i class="{{ item.icon }}"></i>
+            </span>
+            <span class="menu-title">
+                {{ item.label | localize }}
+            </span>
+            <span *ngIf="item.hasBadge" class="badge badge-light-success">
+                    {{item.badgeValue}}
+            </span>
+        </a>
+        <div *ngIf="item.children" class="menu-sub menu-sub-accordion" routerLinkActive="menu-active-bg">
+            <ng-container *ngFor="let item of item.children">
+                <ng-container *ngTemplateOutlet="sidebarInner; context: { item: item }"></ng-container>
+            </ng-container>
+        </div>
+    </div>
+</ng-template>

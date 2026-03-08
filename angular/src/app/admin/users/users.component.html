@@ -1,0 +1,185 @@
+<div [@routerTransition]>
+    <sub-header [title]="'Users' | localize" [description]="'UsersHeaderInfo' | localize">
+        <div role="actions">
+            <button type="button" data-kt-menu-trigger="click" class="btn btn-sm btn-flex btn-light-success fw-bolder me-1"
+                    [attr.data-kt-menu-placement]="isRightToLeft ? 'bottom-start' : 'bottom-end'">
+                <i class="fa-duotone fa-file-excel"></i> {{"ExcelOperations" | localize}}
+            </button>
+            <div class="menu-sub menu-sub-lg-down-accordion menu-sub-lg-dropdown menu-rounded-0 py-lg-4 w-lg-200px"
+                 data-kt-menu="true">
+                <div class="menu-item">
+                    <a class="menu-link py-3" id="ExportUsersToExcelButton" (click)="exportToExcel()" href="javascript:;">
+                        <span class="menu-icon">
+                            <i class="fa-duotone fa-download"></i>
+                        </span>
+                        <span class="menu-title">{{'ExportToExcel' | localize}}</span>
+                    </a>
+                </div>
+                <div class="menu-item">
+                    <a class="menu-link py-3" (click)="excelUploader.click()" href="javascript:;" *ngIf="isGranted('Pages.Administration.Users.Create')">
+                        <input hidden type="file"
+                               accept=".csv,.xls,.xlsx" #excelUploader
+                               (change)="uploadExcel($event)"/>
+                        <span class="menu-icon">
+                            <i class="fa-duotone fa-file-excel"></i>
+                        </span>
+                        <span class="menu-title">{{'ImportFromExcel' | localize}}</span>
+                    </a>
+                </div>
+
+                <div class="pt-3 text-center border-top">
+                    <small [innerHTML]="l('ImportToExcelSampleFileDownloadInfo', '<a href=/assets/sampleFiles/ImportUsersSampleFile.xlsx>' + l('ClickHere') + '</a>')">
+                    </small>
+                </div>
+            </div>
+            <button (click)="createUser()" *ngIf="isGranted('Pages.Administration.Users.Create' )"
+                    class="btn btn-sm btn-flex btn-light-primary fw-bolder">
+                <i class="fa-duotone fa-plus"></i> {{"CreateNewUser" | localize}}
+            </button>
+        </div>
+    </sub-header>
+    <div id="kt_content_container" class="container-fluid">
+        <div class="card card-customuser gutter-b">
+            <div class="card-body">
+                <form class="form" autocomplete="new-password">
+                    <div>
+                        <div class="row align-items-center mb-4">
+                            <div class="col-xl-12">
+                                <div class="form-group m-form__group align-items-center">
+                                    <div class="input-group input-group-solid mb-5">
+                                        <input [(ngModel)]="filterText" name="filterText" autoFocus
+                                               class="form-control" [placeholder]="l('SearchWithThreeDot')"
+                                               type="text">
+                                        <button (click)="getUsers()" class="btn btn-icon btn-light-primary"
+                                                type="submit">
+                                            <i class="fas fa-search" [attr.aria-label]="l('Search')"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row" [hidden]="!advancedFiltersAreShown">
+                            <div class="mb-5"
+                                 [ngClass]="{'col-md-6': isGranted('Pages.Administration.Roles'), 'col-md-12':!isGranted('Pages.Administration.Roles')}">
+                                <div class="form-group">
+                                    <permission-tree-modal #permissionFilterTreeModal (onModalclose)="getUsers()">
+                                    </permission-tree-modal>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-5" *ngIf="isGranted('Pages.Administration.Roles')">
+                                <div class="form-group">
+                                    <role-combo name="roleFilter" [(ngModel)]="role"></role-combo>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-5">
+                                <div class="form-check form-check-custom form-check-solid">
+                                    <input id="UsersTable_OnlyLockedUsers" type="checkbox" class="form-check-input"
+                                           name="OnlyLockedUsers" [(ngModel)]="onlyLockedUsers">
+                                    <label for="UsersTable_OnlyLockedUsers" class="form-check-label">
+                                        {{"OnlyLockedUsers" | localize}}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4" *ngIf="advancedFiltersAreShown">
+                            <div class="col-sm-12 text-right">
+                                <button class="btn btn-primary" (click)="getUsers()"><i class="fa fa-sync"></i>
+                                    {{"Refresh" | localize}}</button>
+                            </div>
+                        </div>
+                        <div class="row mb-4">
+                            <div class="col-sm-12">
+                                    <span class="clickable-item text-muted" *ngIf="!advancedFiltersAreShown"
+                                          (click)="advancedFiltersAreShown=!advancedFiltersAreShown"><i
+                                            class="fa fa-angle-down"></i> {{"ShowAdvancedFilters" | localize}}</span>
+                                <span class="clickable-item text-muted" *ngIf="advancedFiltersAreShown"
+                                      (click)="advancedFiltersAreShown=!advancedFiltersAreShown"><i
+                                        class="fa fa-angle-up"></i> {{"HideAdvancedFilters" | localize}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="row align-items-center">
+                    <!--<Grid-Start>-->
+                    <div class="col-12" [busyIf]="gridHelper.isLoading">
+                        <kendo-grid #grid
+                                    [data]="gridHelper.gridData"
+                                    [pageSize]="gridHelper.state.take"
+                                    [skip]="gridHelper.state.skip"
+                                    [sort]="gridHelper.state.sort"
+                                    [sortable]="true"
+                                    [pageable]="gridHelper.pagerSettings"
+                                    (dataStateChange)="getUsers($event)"
+                                    [resizable]="gridHelper.resizable"
+                                    [loading]="gridHelper.isLoading"
+                                    style="height: auto;">
+
+                            <kendo-grid-column
+                                    [width]="55" [resizable]="false"
+                                    [hidden]="!isGrantedAny('Pages.Administration.Users.Impersonation', 'Pages.Administration.Users.Edit', 'Pages.Administration.Users.ChangePermissions', 'Pages.Administration.Users.Delete')">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <button mat-icon-button [matMenuTriggerFor]="menu" class="mat-icon-button-mini">
+                                        <i class="fas fa-bars fs-3"></i>
+                                    </button>
+                                    <mat-menu #menu="matMenu">
+                                        <button mat-menu-item
+                                                *ngIf="isGranted('Pages.Administration.Users.Edit' )"
+                                                (click)="createOrEditUserModal.show(dataItem.id)">{{'Edit' | localize}}</button>
+                                        <button mat-menu-item
+                                                *ngIf="isGranted('Pages.Administration.Users.ChangePermissions')"
+                                                (click)="editUserPermissionsModal.show(dataItem.id, dataItem.userName)">{{'Permissions' | localize}}</button>
+                                        <button mat-menu-item
+                                                *ngIf="isGranted('Pages.Administration.Users.Unlock')"
+                                                (click)="unlockUser(dataItem)">{{'Unlock' | localize}}</button>
+                                        <button mat-menu-item
+                                                *ngIf="isGranted('Pages.Administration.Users.Delete')"
+                                                (click)="deleteUser(dataItem)">{{'Delete' | localize}}</button>
+                                    </mat-menu>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="userName" [title]="l('UserName')" [width]="150">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="name" [title]="l('FirstName')" [width]="150">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="surname" [title]="l('Surname')" [width]="150">
+                            </kendo-grid-column>
+                            <kendo-grid-column [title]="l('Roles')" [width]="150">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{getRolesAsString(dataItem.roles)}}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="emailAddress" [title]="l('EmailAddress')" [width]="250">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="isEmailConfirmed" [title]="l('EmailConfirm')" [width]="200">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                        <span class="label label-success label-inline"
+                                              *ngIf="dataItem.isEmailConfirmed">{{'Yes' | localize}}</span>
+                                    <span class="label label-dark label-inline"
+                                          *ngIf="!dataItem.isEmailConfirmed">{{'No' | localize}}</span>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="isActive" [title]="l('Active')" [width]="100">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                        <span class="label label-success label-inline"
+                                              *ngIf="dataItem.isActive">{{'Yes' | localize}}</span>
+                                    <span class="label label-dark label-inline"
+                                          *ngIf="!dataItem.isActive">{{'No' | localize}}</span>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="creationTime" [title]="l('CreationTime')" [width]="200">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.creationTime | momentFormat:'L LT'}}
+                                </ng-template>
+                            </kendo-grid-column>
+                        </kendo-grid>
+                    </div>
+                    <!--<Grid-End>-->
+                </div>
+            </div>
+        </div>
+    </div>
+    <createOrEditUserModal #createOrEditUserModal (modalSave)="getUsers()"></createOrEditUserModal>
+    <editUserPermissionsModal #editUserPermissionsModal></editUserPermissionsModal>
+</div>

@@ -1,0 +1,29 @@
+<div class="btn btn-icon btn-active-light-primary position-relative w-30px h-30px w-md-40px h-md-40px me-2"
+     data-kt-menu-trigger="click"
+     data-kt-menu-attach="parent"
+     [attr.data-kt-menu-placement]="isRightToLeft ? 'bottom-start' : 'bottom-end'"
+     data-kt-menu-flip="bottom">
+    <i class="fa-duotone {{currentTheme === 'light' ? 'fa-sun-bright' : 'fa-moon'}} fs-2"></i>
+</div>
+<div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-title-gray-700 menu-icon-muted menu-active-bg menu-state-primary fw-bold py-4 fs-6 w-200px"
+     data-kt-menu="true">
+    <div class="menu-item px-3 my-1">
+        <a class="menu-link px-5 {{currentTheme === 'light' ? 'active' : ''}}"
+           (click)="changeTheme('light')" >
+            <span class="menu-icon">
+                <i class="fa-duotone fa-sun-bright fs-2"></i>
+            </span>
+            <span class="menu-title">{{'Light' | localize}}</span>
+        </a>
+    </div>
+    <div class="menu-item px-3 my-1">
+        <a class="menu-link px-5 {{currentTheme === 'dark' ? 'active' : ''}}"
+           (click)="changeTheme('dark')">
+            <span class="menu-icon">
+                <i class="fa-duotone fa-moon fs-2"></i>
+            </span>
+            <span class="menu-title">{{'Dark' | localize}}</span>
+        </a>
+    </div>
+</div>
+

@@ -1,0 +1,42 @@
+<h2 mat-dialog-title>{{'SelectRoles' | localize}}</h2>
+<div mat-dialog-content>
+    <form novalidate (ngSubmit)="refreshTable()" autocomplete="new-password">
+        <div class="input-group input-group-solid mb-5">
+            <input autoFocus [(ngModel)]="filterText" name="filterText" class="form-control" placeholder="{{'SearchWithThreeDot' | localize}}" type="text">
+            <button class="btn btn-icon btn-light-primary" type="submit">
+                <i class="fas fa-search" [attr.aria-label]="l('Search')"></i>
+            </button>
+        </div>
+
+        <!--<Grid-Start>-->
+        <div [busyIf]="gridHelper.isLoading">
+            <kendo-grid #grid
+                        [data]="gridHelper.gridData"
+                        [pageSize]="gridHelper.state.take"
+                        [skip]="gridHelper.state.skip"
+                        [selectable]="gridHelper.selectableSettingsCheckboxs"
+                        [pageable]="gridHelper.pagerSettings"
+                        (dataStateChange)="getRecordsIfNeeds($event)"
+                        [resizable]="gridHelper.resizable"
+                        [loading]="gridHelper.isLoading"
+                        [(selectedKeys)]="selectedRoles"
+                        kendoGridSelectBy="value"
+                        style="height: auto;">
+                <kendo-grid-checkbox-column [width]="40" [showSelectAll]="true">
+                </kendo-grid-checkbox-column>
+                <kendo-grid-column field="name"[title]="l('Name')">
+                </kendo-grid-column>
+            </kendo-grid>
+        </div>
+        <!--<Grid-End>-->
+    </form>
+</div>
+<div mat-dialog-actions>
+    <button class="btn btn-sm btn-light-success me-1" (click)="addRolesToOrganizationUnit()" [buttonBusy]="saving"
+            [busyText]="l('SavingWithThreeDot')">
+        <i class="fas fa-save"></i>
+        {{"Save" | localize}}
+    </button>
+    <button mat-dialog-close [disabled]="saving" type="button" class="btn btn-sm btn-light-danger">{{"Cancel" | localize}}</button>
+
+</div>

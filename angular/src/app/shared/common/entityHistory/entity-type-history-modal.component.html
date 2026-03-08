@@ -1,0 +1,58 @@
+<ng-template #modal>
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" *ngIf="options">
+                    {{('ChangeLogs' | localize) + ':' + (options.entityTypeFullName | localize) + '(' + options.entityTypeDescription + ')'}}
+                </h4>
+                <button type="button" class="btn btn-icon btn-sm h-20px w-20px" (click)="close()" [attr.aria-label]="l('Close')">
+                    <i class="fa-duotone fa-times fs-2"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!--<Primeng-TurboTable-Start>-->
+                <div class="primeng-datatable-container" [busyIf]="gridHelper.isLoading">
+                    <kendo-grid #grid
+                                [data]="gridHelper.gridData"
+                                [pageSize]="gridHelper.state.take"
+                                [skip]="gridHelper.state.skip"
+                                [sort]="gridHelper.state.sort"
+                                [sortable]="true"
+                                [pageable]="gridHelper.pagerSettings"
+                                (dataStateChange)="getRecordsIfNeeds($event)"
+                                [resizable]="gridHelper.resizable"
+                                [loading]="gridHelper.isLoading">
+                        <kendo-grid-column [title]="l('Select')">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <button class="btn btn-outline-primary btn-sm btn-icon"
+                                        (click)="showEntityChangeDetails(dataItem)"
+                                        title="{{'Select' | localize}}">
+                                    <i class="la la-chevron-circle-right" [attr.aria-label]="l('Select')"></i>
+                                </button>
+                            </ng-template>
+                        </kendo-grid-column>
+                        <kendo-grid-column field="changeTypeName" [title]="l('Action')">
+
+                        </kendo-grid-column>
+                        <kendo-grid-column field="userName" [title]="l('UserName')">
+
+                        </kendo-grid-column>
+                        <kendo-grid-column field="changeTime" [title]="l('Time')">
+                           <ng-template kendoGridCellTemplate let-dataItem>
+                               {{dataItem.changeTime | momentFormat: 'L TL'}}
+                           </ng-template>
+
+                        </kendo-grid-column>
+                    </kendo-grid>
+                </div>
+                <!--<Grid-End>-->
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light-primary font-weight-bold" (click)="close()">{{"Close" | localize}}</button>
+            </div>
+
+        </div>
+    </div>
+</ng-template>
+<entityChangeDetailModal #entityChangeDetailModal></entityChangeDetailModal>

@@ -1,0 +1,140 @@
+<div [@routerTransition]>
+    <sub-header [title]="'Notifications' | localize">
+        <div role="actions">
+            <button class="btn btn-sm btn-light-primary fw-bolder" (click)="setAllNotificationsAsRead()"><i
+                    class="fa fa-check"></i>
+                {{"SetAllAsRead" | localize}}
+            </button>
+            <button class="btn btn-sm btn-light-danger fw-bolder"
+                    (click)="deleteNotifications()">
+                <i class="fa-solid fa-times"></i>{{"DeleteListedNotifications" | localize}}
+            </button>
+            <button class="btn btn-sm btn-light-success fw-bolder" (click)="openNotificationSettingsModal()"><i
+                    class="fa fa-cog"></i>
+                {{"NotificationSettings" | localize}}
+            </button>
+        </div>
+    </sub-header>
+    <div id="kt_content_container" class="container-fluid">
+        <div class="card card-custom">
+            <div class="card-body">
+                <div class="form">
+                    <div class="row mb-4">
+                        <div class="col-xl-4">
+                            <kendo-daterange class="d-flex justify-content-between">
+                                <div class="col-xl-6">
+                                    <kendo-dateinput
+                                            id="dateRangeStart"
+                                            name="dateRangeStart"
+                                            class="w-100"
+                                            kendoDateRangeStartInput
+                                            [(ngModel)]="dateRange[0]">
+                                    </kendo-dateinput>
+                                </div>
+                                <div class="col-xl-6">
+                                    <kendo-dateinput
+                                            id="dateRangeEnd"
+                                            name="dateRangeEnd"
+                                            class="w-100"
+                                            kendoDateRangeEndInput
+                                            [(ngModel)]="dateRange[1]">
+                                    </kendo-dateinput>
+                                </div>
+                            </kendo-daterange>
+                        </div>
+                        <div class="col-xl-2">
+                            <div class="form-group">
+                                <kendo-dropdownlist
+                                        id="TargetValueFilter"
+                                        name="TargetValueFilter"
+                                        valueField="key"
+                                        textField="value"
+                                        [valuePrimitive]="true"
+                                        [(ngModel)]="readStateFilter"
+                                        [data]="[{key: 'ALL', value: l('All')},{key: 'UNREAD', value: l('Unread')}]">
+                                </kendo-dropdownlist>
+                            </div>
+                        </div>
+                        <div class="col-xl-6">
+                            <div class="d-flex justify-content-end">
+                                <button class="btn btn-sm btn-light-primary" (click)="getNotifications()">
+                                    <i class="fa-solid fa-sync"></i>
+                                    {{"Refresh" | localize}}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row align-items-center">
+                    <!--<Grid-Start>-->
+                    <div class="col-12" [busyIf]="gridHelper.isLoading">
+                        <kendo-grid #grid
+                                    [data]="gridHelper.gridData"
+                                    [pageSize]="gridHelper.state.take"
+                                    [skip]="gridHelper.state.skip"
+                                    [sort]="gridHelper.state.sort"
+                                    [sortable]="true"
+                                    [pageable]="gridHelper.pagerSettings"
+                                    (dataStateChange)="getNotifications($event)"
+                                    [resizable]="gridHelper.resizable"
+                                    [loading]="gridHelper.isLoading">
+                            <kendo-grid-column [title]="l('Actions')" [width]="100">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <div class="d-flex justify-content-center">
+                                        <button class="btn btn-sm btn-icon btn-light-primary"
+                                                [attr.title]="!isRead(dataItem) ? l('SetAsRead') : ''"
+                                                (click)="setAsRead(dataItem)" [disabled]="isRead(dataItem)">
+                                            <i class="fa-solid fa-check" *ngIf="isRead(dataItem)"
+                                               [attr.aria-label]="l('Read')"></i>
+                                            <i class="fa-solid fa-circle-notch" *ngIf="!isRead(dataItem)"
+                                               [attr.aria-label]="l('Unread')"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-icon btn-light-danger" [attr.title]="l('Delete')"
+                                                (click)="deleteNotification(dataItem)">
+                                            <i class="fa-solid fa-times" [attr.aria-label]="l('Delete')"></i>
+                                        </button>
+                                    </div>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column [title]="l('Severity')" [width]="66">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <div class="d-flex justify-content-center">
+                                        <span>
+                                            <i title="{{getNotificationTextBySeverity(dataItem.formattedNotification.severity)}}"
+                                               class="{{dataItem.formattedNotification.icon}} {{dataItem.formattedNotification.iconFontClass}} fa-2x"></i>
+                                        </span>
+                                    </div>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column [title]="l('Notification')" [minResizableWidth]="250">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <a *ngIf="dataItem.formattedNotification.url"
+                                       href="{{ dataItem.formattedNotification.url }}"
+                                       class="{{ getRowClass(dataItem) }}">
+                                        {{ truncateString(dataItem.formattedNotification.text, 120) }}
+                                    </a>
+                                    <span *ngIf="!dataItem.formattedNotification.url"
+                                          title="{{ dataItem.formattedNotification.text }}"
+                                          class="{{ getRowClass(dataItem) }}">
+                                                {{ truncateString(dataItem.formattedNotification.text, 120) }}
+                                    </span>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column [title]="l('CreationTime')" width="121px">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <!-- <span title="{{dataItem.notification.creationTime | luxonFormat:'llll'}}" -->
+                                    <span title="{{dataItem.notification.creationTime }}"
+                                          class="{{getRowClass(dataItem)}}">
+                                                {{fromNow(dataItem.notification.creationTime)}}
+                                            </span>
+                                </ng-template>
+
+                            </kendo-grid-column>
+                        </kendo-grid>
+                    </div>
+                    <!--<Grid-End>-->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

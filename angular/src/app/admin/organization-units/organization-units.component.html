@@ -1,0 +1,38 @@
+<div [@routerTransition]>
+    <sub-header [title]="'OrganizationUnits' | localize" [description]="'OrganizationUnitsHeaderInfo' | localize">
+    </sub-header>
+    <div id="kt_content_container" class="container-fluid">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <organization-tree #ouTree (ouSelected)="ouSelected($event)"></organization-tree>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="card shadow-md">
+                    <div class="card-header align-items-center">
+                        <h3 class="card-title align-items-start flex-column">
+                                <span class="font-weight-bolder text-dark"> <span
+                                        *ngIf="organizationUnit">{{organizationUnit.displayName}}</span></span>
+                        </h3>
+                    </div>
+                    <div class="card-body p-0">
+                        <mat-tab-group dynamicHeight>
+                            <mat-tab label="{{'Members' | localize}}">
+                                <div class="p-7">
+                                    <organization-unit-members #ouMembers
+                                                               (membersAdded)="ouTree.membersAdded($event)"
+                                                               (memberRemoved)="ouTree.memberRemoved($event)"></organization-unit-members>
+                                </div>
+                            </mat-tab>
+                            <mat-tab label="{{'Roles' | localize}}">
+                                <div class="p-7">
+                                    <organization-unit-roles #ouRoles (rolesAdded)="ouTree.rolesAdded($event)"
+                                                             (roleRemoved)="ouTree.roleRemoved($event)"></organization-unit-roles>
+                                </div>
+                            </mat-tab>
+                        </mat-tab-group>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+{
+  "remoteServiceBaseUrl": "https://stgapp.leadergroup.com/EPMPortal/TemplateHost",
+  "appBaseUrl": "https://stgapp.leadergroup.com/EPMPortal/TemplateWeb",
+  "tmsClientUrl": "https://stgapp.leadergroup.com/EPMPortal/TMWeb",
+  "localeMappings": [
+    {
+      "from": "pt-BR",
+      "to": "pt"
+    },
+    {
+      "from": "zh-CN",
+      "to": "zh"
+    },
+    {
+      "from": "he-IL",
+      "to": "he"
+    }
+  ]
+}

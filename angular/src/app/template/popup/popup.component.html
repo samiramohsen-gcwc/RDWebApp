@@ -1,0 +1,37 @@
+<ng-template id="popupRef" #popupRef>
+    <div mat-dialog-title>
+        <div class="d-flex flex-row-fluid justify-content-between">
+            <h2>{{l(title)}}</h2>
+            <button (click)="close()" type="button" class="btn btn-icon btn-sm" data-dismiss="modal"
+                    aria-label="Close">
+                <i class="fa-duotone fa-times"></i>
+            </button>
+        </div>
+    </div>
+    <div mat-dialog-content>
+        <form #commentForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+            <div class="row">
+                <div class="col-xl-12">
+                    <textarea [(ngModel)]="comment"
+                    #commentModel="ngModel"
+                    [required]="true"
+                          id="comment" name="comment" class="form-control" rows="4">
+                    </textarea>
+                    <validation-messages
+                        [formCtrl]="commentModel">
+                    </validation-messages>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div mat-dialog-actions>
+        <button (click)="save()" [disabled]="!commentForm.valid" type="button"
+                class="btn btn-sm btn-light-success me-1"
+                [buttonBusy]="saving">
+            {{l('Save')}}
+        </button>
+        <button (click)="close()" type="button" class="btn btn-sm btn-light-danger">
+            {{l('Close')}}
+        </button>
+    </div>
+</ng-template>

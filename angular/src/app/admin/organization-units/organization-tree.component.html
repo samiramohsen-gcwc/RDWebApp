@@ -1,0 +1,70 @@
+<div class="card shadow-md">
+    <div class="card-header align-items-center border-0">
+        <h3 class="card-title align-items-start flex-column">
+            <span class="font-weight-bolder text-dark">
+                {{"OrganizationTree" | localize}}
+            </span>
+        </h3>
+        <div class="card-toolbar">
+            <button *ngIf="isGranted('Pages.Administration.OrganizationUnits.ManageOrganizationTree')"
+                (click)="addUnit(null)" class="btn btn-sm btn-flex btn-light-primary fw-bolder">
+                <i class="fa fa-plus"></i> {{"AddRootUnit" | localize}}
+            </button>
+        </div>
+    </div>
+    <div class="card-body">
+        <kendo-treeview
+        #treeView
+        [nodes]="treeData"
+        textField="displayName"
+        [selectBy]="'data'"
+        [selectedKeys]="selectedOu"
+        (selectionChange)="nodeSelect($event)"
+        (nodeDragEnd)="nodeDrop($event)"
+        (collapse)="handleCollapse($event)"
+        (expand)="handleExpand($event)"
+        kendoTreeViewDragAndDrop
+        kendoTreeViewSelectable
+        kendoTreeViewExpandable
+        kendoTreeViewHierarchyBinding childrenField="children">
+            <ng-template kendoTreeViewNodeTemplate let-dataItem>
+                <div (contextmenu)="onContextMenu($event, dataItem)">
+                    <span [class]="(dataItem.children.length > 0
+                ? (dataItem.isExpanded
+                        ? 'fas fa-folder-open text-warning'
+                        : 'fas fa-folder text-warning'
+                    )
+                : 'fas fa-file text-warning')" style="margin: 0 5px 0 5px; font-size: initial;">
+                    </span>
+                    <span>
+                        {{dataItem.data.displayName}}
+                    </span>
+                    <small style="font-size: .82em; opacity: .5;">
+                        {{dataItem.data.memberCount}} {{'Members' | localize}},
+                        {{dataItem.data.roleCount}} {{'Roles' | localize}}
+                    </small>
+                </div>
+            </ng-template>
+        </kendo-treeview>
+        <div style="visibility: hidden; position: fixed" [style.left]="contextMenuPosition.x"
+            [style.top]="contextMenuPosition.y" [matMenuTriggerFor]="contextMenu">
+        </div>
+        <mat-menu #contextMenu="matMenu">
+            <ng-template matMenuContent let-item="item">
+                <button mat-menu-item (click)="createOrEditOrganizationUnitModal.show(item)">{{l('Edit')}}</button>
+                <button mat-menu-item (click)="addUnit(item.id)">{{l('AddSubUnit')}}</button>
+                <button mat-menu-item (click)="deleteUnit(item)">{{l('Delete')}}</button>
+<!--
+                <button *ngIf="isEntityHistoryEnabled" mat-menu-item (click)="showHistory(item)">{{l('History')}}</button>
+-->
+            </ng-template>
+        </mat-menu>
+        <div *ngIf="!totalUnitCount" class="text-muted">
+            {{"NoOrganizationUnitDefinedYet" | localize}}
+        </div>
+    </div>
+</div>
+
+<createOrEditOrganizationUnitModal #createOrEditOrganizationUnitModal (unitCreated)="unitCreated($event)"
+    (unitUpdated)="unitUpdated($event)"></createOrEditOrganizationUnitModal>
+<!--<entityTypeHistoryModal #entityTypeHistoryModal></entityTypeHistoryModal>-->

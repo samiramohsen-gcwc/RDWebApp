@@ -1,0 +1,34 @@
+<div class="d-flex flex-column flex-root">
+    <!--begin::Authentication - Sign-in -->
+    <div class="d-flex flex-column flex-column-fluid bgi-position-y-bottom position-x-center bgi-no-repeat bgi-size-contain bgi-attachment-fixed" style="background-image: url(assets/metronic/media/illustrations/sketchy-1/14-dark.png)">
+        <!--begin::Content-->
+        <div class="d-flex flex-center flex-column flex-column-fluid p-10 pb-lg-20">
+            <!--begin::Logo-->
+            <a href="#" class="mb-5">
+                <img alt="Logo" src="assets/img/logo icon2.png" class="h-60px" />
+            </a>
+            <!--end::Logo-->
+            <!--begin::Wrapper-->
+            <div class="w-lg-500px bg-body rounded shadow-sm p-10 p-lg-15 mx-auto">
+                <div *ngIf="showTenantChange()" class="login__signup-label tenant-change-box mb-5">
+                    <tenant-change></tenant-change>
+                </div>
+                <!--begin::Form-->
+                <router-outlet></router-outlet>
+                <!--end::Form-->
+            </div>
+            <!--end::Wrapper-->
+        </div>
+        <!--end::Content-->
+        <!--begin::Footer-->
+        <div class="d-flex flex-center flex-column-auto p-5">
+            <!--begin::Links-->
+            <div class="d-flex align-items-center fw-bold fs-6">
+                <account-languages class="mx-auto"></account-languages>
+            </div>
+            <!--end::Links-->
+        </div>
+        <!--end::Footer-->
+    </div>
+    <!--end::Authentication - Sign-in-->
+</div>

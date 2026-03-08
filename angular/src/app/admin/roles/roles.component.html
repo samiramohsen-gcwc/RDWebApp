@@ -1,0 +1,94 @@
+<div [@routerTransition]>
+    <sub-header
+            [title]="l('Roles')"
+            [description]="l('RolesHeaderInfo')">
+        <div role="actions">
+            <a href="javascript:;" class="btn btn-sm btn-flex btn-light-primary fw-bolder" (click)="createRole()">
+                <i class="fa-duotone fa-plus"></i>
+                {{ "CreateNewRole" | localize }}
+            </a>
+        </div>
+    </sub-header>
+    <div id="kt_content_container" class="container-fluid">
+        <div class="card shadow-md">
+            <div class="card-body">
+                <div class="form">
+                    <div class="row mb-5">
+                        <div class="col-xl-6">
+                            <div class="form-group">
+                                <permission-tree-modal #permissionFilterTreeModal (onModalclose)="getRoles()">
+                                </permission-tree-modal>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 d-flex justify-content-end">
+                            <button name="RefreshButton" class="btn btn-sm btn-flex btn-light-primary fw-bolder" (click)="getRoles()"><i
+                                    class="fa-duotone fa-refresh"></i> {{'Refresh' | localize}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row align-items-center">
+                    <div class="col-xl-12" [busyIf]="gridHelper.isLoading">
+                        <!--<kendo-grid-start>-->
+                        <kendo-grid #grid
+                                    [data]="gridHelper.gridData"
+                                    [sortable]="false"
+                                    [pageable]="false"
+                                    (dataStateChange)="getRoles()"
+                                    [loading]="gridHelper.isLoading"
+                                    style="height: auto;">
+                            <kendo-grid-column
+                                    width="55" resizable="false"
+                                    [hidden]="!isGrantedAny('Pages.Administration.Roles.Edit', 'Pages.Administration.Roles.Delete')">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <button mat-icon-button [matMenuTriggerFor]="menu" class="mat-icon-button-mini">
+                                        <i class="fas fa-bars fs-3"></i>
+                                    </button>
+                                    <mat-menu #menu="matMenu">
+                                        <button mat-menu-item
+                                                *ngIf="isGranted('Pages.Administration.Roles.Edit')"
+                                                (click)="createOrEditRoleModal.show(dataItem.id)">{{'Edit' | localize}}</button>
+                                        <button mat-menu-item
+                                                *ngIf="!dataItem.isStatic && isGranted('Pages.Administration.Roles.Delete')"
+                                                (click)="deleteRole(dataItem)">{{'Delete' | localize}}</button>
+                                        <button mat-menu-item
+                                                *ngIf="entityHistoryEnabled"
+                                                (click)="showHistory(dataItem)">{{'History' | localize}}</button>
+                                    </mat-menu>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="displayName" [title]="l('RoleName')">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                            <span>
+                                                {{dataItem.displayName}}
+                                                <span *ngIf="dataItem.isStatic"
+                                                      class="badge badge-primary me-2"
+                                                      bsTooltip
+                                                      [attr.data-bs-toggle]="'tooltip'" [attr.data-bs-placement]="'top'"
+                                                      title="{{'StaticRole_Tooltip' | localize}}">
+                                                    {{'Static' | localize}}
+                                                </span>
+                                                <span *ngIf="dataItem.isDefault"
+                                                      class="badge badge-dark"
+                                                      bsTooltip
+                                                      [attr.data-bs-toggle]="'tooltip'" [attr.data-bs-placement]="'top'"
+                                                      title="{{'DefaultRole_Description' | localize}}">
+                                                    {{'Default' | localize}}
+                                                </span>
+                                            </span>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="creationTime" [title]="l('CreationTime')" width="200">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.creationTime | momentFormat:'L LT'}}
+                                </ng-template>
+                            </kendo-grid-column>
+                        </kendo-grid>
+                        <!--<kendo-grid-end>-->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <createOrEditRoleModal #createOrEditRoleModal (modalSave)="getRoles()"></createOrEditRoleModal>
+        <entityTypeHistoryModal #entityTypeHistoryModal></entityTypeHistoryModal>
+    </div>
+</div>

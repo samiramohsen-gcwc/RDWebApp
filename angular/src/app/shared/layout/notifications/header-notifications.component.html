@@ -1,0 +1,85 @@
+<div [class]="customStyle"
+     id="notificationIcon"
+     data-kt-menu-trigger="click"
+     data-kt-menu-attach="parent"
+     [attr.data-kt-menu-placement]="isRightToLeft ? 'bottom-start' : 'bottom-end'"
+     data-kt-menu-flip="bottom">
+    <i [class]="iconStyle" *ngIf="unreadNotificationCount"></i>
+    <span class="bullet bullet-dot bg-success h-6px w-6px position-absolute translate-middle top-0 start-50 animation-blink"
+          *ngIf="unreadNotificationCount">
+        </span>
+    <i class="fa-duotone fs-2 fa-bell" *ngIf="!unreadNotificationCount"></i>
+</div>
+<div class="menu menu-sub menu-sub-dropdown menu-column w-350px w-lg-375px" data-kt-menu="true">
+    <div class="d-flex flex-stack bgi-no-repeat rounded-top"
+         style="background-image:url('./assets/metronic/media/misc/pattern-1.jpg')">
+        <div class="d-flex flex-center">
+            <h3 class="text-white fw-bold px-5 mt-5 mb-5">
+                <span class="text-white">{{ 'Notifications' | localize }}</span>
+                <span class="btn btn-text btn-white btn-sm font-weight-bold btn-font-md ms-2">
+                        {{ unreadNotificationCount }} {{ 'New' | localize }}
+                    </span>
+            </h3>
+        </div>
+        <a id="openNotificationSettingsModalLink"
+           class="btn btn-sm btn-icon btn-secondary me-5"
+           href="javascript:;"
+           (click)="openNotificationSettingsModal()">
+            <i class="fa-duotone fa-gear fs-2"></i>
+        </a>
+    </div>
+
+    <div class="scroll-y my-0 mh-325px" style="z-index: -1">
+        <div *ngFor="let notification of notifications"
+             class="d-flex flex-stack py-2 px-5 border-bottom user-notification-item-clickable user-notification-item-unread"
+             (click)="gotoUrl(notification.url)"
+             [ngClass]="{
+                            'user-notification-item-clickable': notification.url,
+                            'user-notification-item-unread': notification.isUnread
+                        }">
+            <div class="symbol symbol-35px me-4">
+                    <span class="symbol-label bg-light-primary">
+                        <i class="{{ notification.icon }} {{ notification.iconFontClass }} fs-2"></i>
+                    </span>
+            </div>
+            <div class="d-flex align-items-center flex-row-fluid flex-wrap">
+                <div class="flex-grow-1 me-2">
+                    <a class="text-gray-800 text-hover-primary fs-6 fw-bolder">
+                        {{ notification.text }}
+                    </a>
+                </div>
+                <span class="text-muted fw-bold d-block fs-7">
+                        {{ notification.creationTime | momentFromNow }}
+                    </span>
+                <span *ngIf="notification.isUnread"
+                      class="btn btn-link-success text-success set-notification-as-read fs-7 py-0 my-0 set-notification-as-read"
+                      (click)="setNotificationAsRead(notification);
+                                            $event.preventDefault();
+                                            $event.stopPropagation()">
+                            {{ 'SetAsRead' | localize }}
+                    </span>
+            </div>
+        </div>
+        <div *ngIf="!notifications.length" class="notification-empty-text text-center p-5">
+            {{ 'ThereAreNoNotifications' | localize }}
+        </div>
+    </div>
+    <div class="py-3 px-3 text-center border-top d-flex justify-content-between" *ngIf="notifications.length">
+        <a href="javascript:;"
+           class="btn btn-sm btn-secondary col-md-6"
+           (click)="setAllNotificationsAsRead(); $event.preventDefault(); $event.stopPropagation()"
+           id="setAllNotificationsAsReadLink"
+           *ngIf="unreadNotificationCount">
+            {{ 'SetAllAsRead' | localize }}
+        </a>
+
+        <a routerLink="notifications"
+           [class.col-md-6]="unreadNotificationCount"
+           [class.col-md-12]="!unreadNotificationCount"
+           class="btn btn-sm btn-light-primary">
+            {{ 'SeeAllNotifications' | localize }}
+        </a>
+    </div>
+
+</div>
+

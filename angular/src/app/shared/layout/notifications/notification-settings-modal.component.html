@@ -1,0 +1,49 @@
+<ng-template #modal>
+    <div class="d-flex flex-stack" mat-dialog-title>
+        <h4>
+            <span>{{"NotificationSettings" | localize}}</span>
+        </h4>
+        <button type="button" class="btn btn-icon btn-sm h-20px w-20px" [attr.aria-label]="l('Close')" (click)="close()">
+            <i aria-hidden="true" class="fa-duotone fa-times fs-2"></i>
+        </button>
+    </div>
+    <form #editForm="ngForm" novalidate (ngSubmit)="save()">
+        <div mat-dialog-content *ngIf="settings">
+            <div class="align-items-stretch d-flex justify-content-between">
+                <div>
+                    <h5>{{"ReceiveNotifications" | localize}}</h5>
+                    <div class="help-block">{{"ReceiveNotifications_Definition" | localize}}</div>
+                </div>
+                <div>
+                        <span class="switch switch-icon-check">
+                            <label class="form-check form-switch form-check-custom form-check-solid">
+                                <input type="checkbox" name="ReceiveNotifications" value="true"
+                                       class="form-check-input"
+                                       (ngModelChange)="changestatues($event)"
+                                       [(ngModel)]="settings.receiveNotifications">
+                                <span></span>
+                            </label>
+                        </span>
+
+                </div>
+            </div>
+            <h5 *ngIf="settings.notifications.length" class="mt-4">{{"NotificationTypes" | localize}}</h5>
+            <p *ngIf="settings.notifications.length && !settings.receiveNotifications" class="text-danger"><small>{{"ReceiveNotifications_DisableInfo" | localize}}</small>
+            </p>
+            <div class="checkbox-list">
+                        <span class="switch switch-sm align-items-stretch d-flex justify-content-between" *ngFor="let notification of settings.notifications">
+                            <span style="line-height:2em">{{notification.displayName}}</span>
+                            <label class="form-check form-switch form-check-custom form-check-solid" attr.for="Notification_{{notification.name}}">
+                                <input class="form-check-input h-25px w-35px" id="Notification_{{notification.name}}" type="checkbox" name="Notification_{{notification.name}}" [(ngModel)]="notification.isSubscribed" [disabled]="!settings.receiveNotifications">
+                                <span></span>
+                            </label>
+                            <span *ngIf="notification.description" class="help-block">{{notification.description}}</span>
+                        </span>
+            </div>
+        </div>
+        <div mat-dialog-actions>
+            <button type="button" class="btn btn-sm btn-flex btn-light-primary fw-bolder" [disabled]="saving" (click)="close()">{{"Cancel" | localize}}</button>
+            <button type="submit" class="btn btn-sm btn-flex btn-light-primary fw-bolder" [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i> <span>{{"Save" | localize}}</span></button>
+        </div>
+    </form>
+</ng-template>

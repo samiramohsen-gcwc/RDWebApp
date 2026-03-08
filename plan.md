@@ -1,0 +1,29 @@
+- ### inbox external correspondence  (*3 days*)
+  - ested3aa2
+  - create and edit
+- ### outbox external correspondence  (*3 days*)
+  - ested3aa2
+  - create and edit
+- ### connect/link correspondences   (*3 days*)
+  - needs more clarification for adding/deleting connected correspondence attachments?
+- ### attachments
+  - phyical attachments (mashfoo3at)  (*2 days*)
+  - electronic attachments -- 7 days
+    - sharepint
+      - to save files
+      - to edit files
+      - use file templates
+      - create word documents programmatically (openxml/aspose)?
+- ### correspondence inquery (este3lamat)  (*5 days*)
+  - correspondence history
+- ### signature ???????
+- ### delegation (tafweed)  (*postponed*)
+- ### scanner ???????
+  - dynamsoft or scanner.js
+  - custom implementation using open source software
+- ### correspondence receive statement (bayan alestlam for phyical attachments) -- 3 days
+  - needs clarification for internal correspondences?
+- ### notification system  (*postponed*)
+- ### ldap server connection  (*postponed*)
+
+

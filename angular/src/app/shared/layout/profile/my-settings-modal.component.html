@@ -1,0 +1,45 @@
+<ng-template #mySettingsModal>
+    <div class="d-flex flex-stack" mat-dialog-title>
+        <h4>
+            <span>{{"MySettings" | localize}}</span>
+        </h4>
+        <button type="button" class="btn btn-icon btn-sm h-20px w-20px" [attr.aria-label]="l('Close')" (click)="close()">
+            <i aria-hidden="true" class="fa-duotone fa-times fs-2"></i>
+        </button>
+    </div>
+    <form *ngIf="active" #mySettingsModalForm="ngForm" (ngSubmit)="save()">
+        <div mat-dialog-content class="p-0">
+            <mat-tab-group>
+                <mat-tab [label]="'Profile' | localize">
+                    <div class="p-7">
+                        <div class="form-group mb-5">
+                            <label class="form-label" for="Name">{{"FirstName" | localize}} *</label>
+                            <input id="Name" #nameInput="ngModel" class="form-control form-control-sm" type="text" name="Name" [(ngModel)]="user.name" required maxlength="64">
+                            <validation-messages [formCtrl]="nameInput"></validation-messages>
+                        </div>
+                        <div class="form-group mb-5">
+                            <label class="form-label" for="Surname">{{"Surname" | localize}} *</label>
+                            <input id="Surname" #surnameInput="ngModel" type="text" name="Surname" class="form-control form-control-sm" [(ngModel)]="user.surname" required maxlength="64">
+                            <validation-messages [formCtrl]="surnameInput"></validation-messages>
+                        </div>
+                        <div class="form-group mb-5">
+                            <label class="form-label" for="EmailAddress">{{"EmailAddress" | localize}} *</label>
+                            <input id="EmailAddress" #emailAddressInput="ngModel" type="email" name="EmailAddress" class="form-control form-control-sm" [(ngModel)]="user.emailAddress" required email maxlength="256">
+                            <validation-messages [formCtrl]="emailAddressInput"></validation-messages>
+                        </div>
+                        <div class="form-group mb-5">
+                            <label class="form-label" for="UserName">{{"UserName" | localize}} *</label>
+                            <input id="UserName" #userNameInput="ngModel" type="text" [disabled]="!canChangeUserName" class="form-control form-control-sm" [(ngModel)]="user.userName" name="UserName" required maxlength="256">
+                            <span class="form-text text-muted" *ngIf="!canChangeUserName">{{"CanNotChangeAdminUserName" | localize}}</span>
+                            <validation-messages [formCtrl]="userNameInput"></validation-messages>
+                        </div>
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </div>
+        <div mat-dialog-actions>
+            <button type="button" class="btn btn-sm btn-flex btn-light-primary fw-bolder" (click)="close()" [disabled]="saving">{{"Cancel" | localize}}</button>
+            <button type="submit" class="btn btn-sm btn-flex btn-light-primary fw-bolder" [disabled]="!mySettingsModalForm.form.valid || saving"><i class="fa fa-save"></i> <span>{{"Save" | localize}}</span></button>
+        </div>
+    </form>
+</ng-template>

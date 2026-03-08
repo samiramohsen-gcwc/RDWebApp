@@ -1,0 +1,38 @@
+<ng-template #entityChangeDetailModal>
+    <div class="modal-dialog modal-lg">
+        <div class="d-flex flex-stack" mat-dialog-title>
+
+            <div *ngIf="entityChange" class="modal-header">
+                <h4 class="modal-title">
+                    <span>{{"Detail" | localize}} - {{entityChange.entityTypeFullName | localize}}</span> <br />
+                    <small [innerHTML]="l('CreatedAtByUser', entityChange.changeTime, entityChange.userName)"></small>
+                </h4>
+                <button type="button" class="btn btn-icon btn-sm h-20px w-20px" [attr.aria-label]="l('Close')" (click)="close()">
+                    <i aria-hidden="true" class="fa-duotone fa-times fs-2"></i>
+                </button>
+            </div>
+            <div mat-dialog-content>
+                <table id="EntityPropertyChangesTable"
+                       class="display table table-striped table-bordered table-hover dt-responsive">
+                    <thead>
+                    <tr>
+                        <th>{{"Property" | localize}}</th>
+                        <th>{{"OriginalValue" | localize}}</th>
+                        <th>{{"NewValue" | localize}}</th>
+                    </tr>
+                    <tr *ngFor="let propertyChange of entityPropertyChanges">
+                        <td><strong>{{propertyChange.propertyName | localize}}</strong></td>
+
+                        <td>{{getPropertyChangeValue(propertyChange.originalValue, propertyChange.propertyTypeFullName)}}</td>
+                        <td>{{getPropertyChangeValue(propertyChange.newValue, propertyChange.propertyTypeFullName)}}</td>
+                    </tr>
+                    </thead>
+                </table>
+            </div>
+            <div mat-dialog-actions>
+                <button type="button" class="btn btn-light-primary font-weight-bold"
+                        (click)="close()">{{"Close" | localize}}</button>
+            </div>
+        </div>
+    </div>
+</ng-template>

@@ -1,0 +1,68 @@
+<ng-template #changeProfilePictureModal>
+    <div class="d-flex flex-stack" mat-dialog-title>
+        <h4>
+            <span>{{ 'ChangeProfilePicture' | localize }}</span>
+        </h4>
+        <button type="button" class="btn btn-icon btn-sm h-20px w-20px" [attr.aria-label]="l('Close')" (click)="close()">
+            <i aria-hidden="true" class="fa-duotone fa-times fs-2"></i>
+        </button>
+    </div>
+    <form *ngIf="active" #changeProfilePictureModalForm="ngForm" (ngSubmit)="save()">
+        <div mat-dialog-content>
+            <div class="form-group row mb-5" *ngIf="canUseGravatar()">
+               <div class="col-md-12">
+                   <label class="form-label" for="Profile_UseGravatarProfilePicture" class="checkbox checkbox-circle">
+                       <input id="Profile_UseGravatarProfilePicture"
+                              type="checkbox"
+                              name="UseGravatarProfilePicture"
+                              [(ngModel)]="useGravatarProfilePicture"/>
+                       <span></span>
+                       {{ 'UseGravatarProfilePicture' | localize }}
+                   </label>
+               </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-12">
+                    <div class="custom-file">
+                        <input type="file"
+                               id="uploadProfilePicture"
+                               class="form-control form-control-sm w-100"
+                               (change)="fileChangeEvent($event)"
+                               [disabled]="useGravatarProfilePicture"/>
+                        <label hidden class="d-flex justify-content-center"
+                                #uploadProfilePictureInputLabel
+                                for="uploadProfilePicture">
+                            {{ 'ChooseAFile' | localize }}
+                        </label>
+                    </div>
+                    <span class="form-text text-muted col-lg-12" [hidden]="useGravatarProfilePicture">
+                            {{ 'ProfilePicture_Change_Info' | localize: maxProfilPictureBytesUserFriendlyValue }}
+                        </span>
+                </div>
+            </div>
+            <image-cropper
+                    [imageChangedEvent]="imageChangedEvent"
+                    [maintainAspectRatio]="false"
+                    [aspectRatio]="1 / 1"
+                    [resizeToWidth]="128"
+                    format="png"
+                    (imageCropped)="imageCroppedFile($event)"
+                    [hidden]="useGravatarProfilePicture">
+            </image-cropper>
+        </div>
+        <div mat-dialog-actions>
+            <button type="button"
+                    class="btn btn-sm btn-flex btn-light-primary fw-bolder"
+                    (click)="close()"
+                    [disabled]="saving">
+                {{ 'Cancel' | localize }}
+            </button>
+            <button type="submit"
+                    class="btn btn-sm btn-flex btn-light-primary fw-bolder"
+                    [disabled]="!changeProfilePictureModalForm.form.valid || saving">
+                <i class="fa fa-save"></i>
+                <span>{{ 'Save' | localize }}</span>
+            </button>
+        </div>
+    </form>
+</ng-template>

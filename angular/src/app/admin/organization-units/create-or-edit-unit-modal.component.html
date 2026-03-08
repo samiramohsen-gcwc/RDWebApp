@@ -1,0 +1,52 @@
+<ng-template #createOrEditModal>
+    <div class="d-flex flex-stack" mat-dialog-title>
+        <h4>
+            <span *ngIf="organizationUnit.id">{{"Edit" | localize}}: {{organizationUnit.displayName}}</span>
+            <span *ngIf="!organizationUnit.id">{{"NewOrganizationUnit" | localize}}</span>
+        </h4>
+        <button type="button" class="btn btn-icon btn-sm h-20px w-20px"
+                (click)="close()" [attr.aria-label]="l('Close')" [disabled]="saving">
+            <i aria-hidden="true" class="fa-duotone fa-times fs-2"></i>
+        </button>
+    </div>
+
+    <form *ngIf="active" #editForm="ngForm" novalidate (ngSubmit)="save()">
+        <div mat-dialog-content>
+            <div class="form-group mb-5">
+                <label class="form-label" for="OrganizationUnitDisplayName">{{"Name" | localize}} *</label>
+                <input id="OrganizationUnitDisplayName" #organizationUnitDisplayName="ngModel"
+                       class="form-control form-control-sm"
+                       type="text" name="displayName"
+                       [ngClass]="{'edited': organizationUnit.displayName}"
+                       [(ngModel)]="organizationUnit.displayName" required maxlength="128">
+            </div>
+            <div class="form-group mb-5">
+                <label class="form-label" for="OrganizationUnitDisplayPrefix">{{"Prefix" | localize}} *</label>
+                <input id="OrganizationUnitDisplayPrefix" #organizationUnitDisplayName="ngModel"
+                       class="form-control form-control-sm"
+                       type="text" name="Prefix" 
+                       [(ngModel)]="organizationUnit.prefix" required maxlength="128">
+            </div>
+            <div class="form-group mb-5">
+                <label class="form-label" for="ManagerId">{{"OrganizationUnitManagerName" | localize}}</label>
+                <users-combo
+                        id="ManagerId"
+                        name="ManagerId"
+                        [(ngModel)]="organizationUnit.managerId">
+                </users-combo>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="ViceManagerId">{{"ViceManager" | localize}}</label>
+                <users-combo
+                        id="ViceManagerId"
+                        name="ViceManagerId"
+                        [(ngModel)]="organizationUnit.viceManagerId">
+                </users-combo>
+            </div>
+        </div>
+        <div mat-dialog-actions>
+            <button [disabled]="saving" type="button" class="btn btn-sm btn-flex btn-light-primary fw-bolder" (click)="close()">{{"Cancel" | localize}}</button>
+            <button type="submit" class="btn btn-sm btn-flex btn-light-primary fw-bolder" [disabled]="!editForm.form.valid" [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i> <span>{{"Save" | localize}}</span></button>
+        </div>
+    </form>
+</ng-template>

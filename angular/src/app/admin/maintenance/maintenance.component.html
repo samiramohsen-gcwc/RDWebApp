@@ -1,0 +1,59 @@
+<div [@routerTransition]>
+    <sub-header [title]="'Maintenance' | localize">
+    </sub-header>
+    <div id="kt_content_container" class="container-fluid">
+        <div class="card shadow-md">
+            <div class="card-body p-0">
+                <mat-tab-group dynamicHeight>
+                    <mat-tab label="{{'Caches' | localize}}">
+                        <div class="px-7 pb-7">
+                            <div class="d-flex flex-row-fluid m-2">
+                                <div class="d-flex flex-column-fluid flex-center justify-content-start">
+                                    {{"CachesHeaderInfo" | localize}}
+                                </div>
+                                <div class="flex-center justify-content-end">
+                                    <button class="btn btn-sm btn-flex btn-light-primary fw-bolder" (click)="clearAllCaches()"><i
+                                            class="fas fa-recycle"></i>
+                                        {{"ClearAll" | localize}}</button>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xl-12 table-responsive">
+
+                                </div>
+                            </div>
+                        </div>
+                    </mat-tab>
+                    <mat-tab label="{{'WebSiteLogs' | localize}}">
+                        <div class="px-7 pb-7">
+                            <div class="d-flex flex-row-fluid m-2">
+                                <div class="d-flex flex-column-fluid flex-center justify-content-start">
+                                    {{"WebSiteLogsHeaderInfo" | localize}}
+                                </div>
+                                <div class="d-flex flex-column-fluid flex-center justify-content-end">
+                                    <button class="btn btn-sm btn-flex btn-light-primary fw-bolder me-1" (click)="downloadWebLogs()"><i
+                                            class="fas fa-download"></i> {{"DownloadAll" | localize}}</button>
+                                    <button class="btn btn-sm btn-flex btn-light-primary fw-bolder" (click)="getWebLogs()"><i
+                                            class="fas fa-sync"></i>
+                                        {{"Refresh" | localize}}</button>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xl-12">
+                                    <div class="web-log-view full-height border rounded p-5">
+                                        <div class="scroll h-400px" style="direction: ltr !important;">
+                                                <span class="log-line" *ngFor="let log of logs">
+                                                    <span [class]="getLogClass(log)">{{getLogType(log)}}</span>
+                                                    {{getRawLogContent(log)}}
+                                                </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-tab>
+                </mat-tab-group>
+            </div>
+        </div>
+    </div>
+</div>

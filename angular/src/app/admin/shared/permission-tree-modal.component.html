@@ -1,0 +1,21 @@
+<button class="k-button k-button-md k-rounded-md k-button-rectangle k-button-solid-base k-button-solid w-100" (click)="openPermissionTreeModal()"
+    *ngIf="!dontAddOpenerButton">{{'SelectPermissions' | localize}}
+    ({{NumberOfFilteredPermission}})</button>
+
+<ng-template #permissionTreeModal>
+    <div class="d-flex flex-stack" mat-dialog-title>
+        <h4 >
+            {{'SelectPermissions' | localize}}
+        </h4>
+        <button type="button" class="btn btn-icon btn-sm h-20px w-20px" (click)="closePermissionTreeModal()" [attr.aria-label]="l('Close')">
+            <i class="fa-duotone fa-times fs-2"></i>
+        </button>
+    </div>
+    <div mat-dialog-content>
+        <permission-tree #permissionTree [singleSelect]="singleSelect"></permission-tree>
+    </div>
+    <div mat-dialog-actions>
+        <button type="button" class="btn btn-sm btn-flex btn-light-primary fw-bolder"
+                (click)="closePermissionTreeModal()">{{"Select" | localize}}</button>
+    </div>
+</ng-template>

@@ -1,0 +1,26 @@
+<ng-template #editModal>
+    <div class="d-flex flex-stack" mat-dialog-title>
+        <h4>
+            <span>{{"Permissions" | localize}}<span *ngIf="userName"> - {{userName}}</span></span>
+        </h4>
+        <button type="button" class="btn btn-icon btn-sm" (click)="close()" [attr.aria-label]="l('Close')" [disabled]="saving">
+            <i aria-hidden="true" class="fa-duotone fa-times fs-2"></i>
+        </button>
+    </div>
+    <form #userForm="ngForm" novalidate (ngSubmit)="save()">
+
+        <div mat-dialog-content>
+            <permission-tree #permissionTree></permission-tree>
+
+            <div class="alert bg-light-warning d-flex align-items-center mt-5 mb-0">
+                <i class="fa-solid fa-triangle-exclamation fs-2 me-4 text-warning"></i>
+                <span>{{'Note_RefreshPageForPermissionChanges' | localize}}</span>
+            </div>
+        </div>
+        <div mat-dialog-actions>
+            <button [disabled]="saving" [buttonBusy]="resettingPermissions" [busyText]="l('SavingWithThreeDot')" type="button" class="btn btn-sm btn-flex btn-light-primary fw-bolder" (click)="resetPermissions()" [tooltip]="l('ResetPermissionsTooltip')" placement="top"><span>{{"ResetSpecialPermissions" | localize}}</span></button>
+            <button [disabled]="saving || resettingPermissions" type="button" class="btn btn-sm btn-flex btn-light-primary fw-bolder" (click)="close()">{{"Cancel" | localize}}</button>
+            <button type="submit" class="btn btn-sm btn-flex btn-light-primary fw-bolder" [disabled]="!userForm.form.valid || resettingPermissions" [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i> <span>{{"Save" | localize}}</span></button>
+        </div>
+    </form>
+</ng-template>

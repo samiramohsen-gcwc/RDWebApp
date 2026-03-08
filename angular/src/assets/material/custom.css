@@ -1,0 +1,38 @@
+.mat-tab-label {
+    min-width:120px !important;
+}
+.mat-menu-item {
+    line-height: 35px !important;
+    height: 35px !important;
+}
+
+.mat-menu-panel {
+    min-height: 30px !important;
+}
+
+.mat-icon-button-mini {
+    line-height: 30px !important;
+    height: 30px !important;
+    width:30px !important;
+}
+
+.mat-raised-button, .mat-stroked-button, .mat-flat-button {
+    padding: 0 1.15em;
+    margin: 0 .65em;
+    min-width: 3em;
+    line-height: 36.4px
+  }
+
+  .mat-standard-chip {
+    padding: .5em .85em;
+    min-height: 2.5em;
+  }
+
+  .material-icons {
+    font-size: 24px;
+    font-family: 'Material Icons', 'Material Icons';
+
+    .mat-badge-content {
+      font-family: '"Poppins", Noto Kufi Arabic, sans-serif';
+    }
+  }

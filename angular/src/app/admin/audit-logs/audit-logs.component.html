@@ -1,0 +1,350 @@
+<div [@routerTransition]>
+    <sub-header [title]="'AuditLogs' | localize">
+    </sub-header>
+    <div id="kt_content_container" class="container-fluid">
+        <div class="card shadow-md">
+            <div class="card-body p-0">
+                <mat-tab-group dynamicHeight>
+                    <mat-tab label="{{'OperationLogs' | localize}}">
+                        <div class="p-7">
+                            <div class="d-flex flex-row-fluid justify-content-end m-2">
+                                <button type="button" class="btn btn-sm btn-flex btn-light-primary fw-bolder" (click)="getAuditLogs()">
+                                    <i class="fa fa-sync"></i> {{"Refresh" | localize}}
+                                </button>
+                            </div>
+
+                            <div class="form">
+                                <form #auditFilterForm="ngForm" (ngSubmit)="getAuditLogs()">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="form-label"
+                                                       for="StartEndRange">{{"DateRange" | localize}}</label>
+                                                <kendo-daterange id="StartEndRange">
+                                                    <div class="row">
+                                                        <div class="col-md-6 mb-5">
+                                                            <kendo-dateinput
+                                                                    name="StartEndRangeStart"
+                                                                    class="col-md-6"
+                                                                    kendoDateRangeStartInput
+                                                                    [(ngModel)]="dateRange[0]">
+                                                            </kendo-dateinput>
+                                                        </div>
+                                                        <div class="col-md-6 mb-5">
+                                                            <kendo-dateinput
+                                                                    name="StartEndRangeEnd"
+                                                                    class="col-md-6"
+                                                                    kendoDateRangeEndInput
+                                                                    [(ngModel)]="dateRange[1]">
+                                                            </kendo-dateinput>
+                                                        </div>
+                                                    </div>
+                                                </kendo-daterange>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-5">
+                                            <div class="form-group">
+                                                <label class="form-label"
+                                                       for="UsernameAuditLog">{{"UserName" | localize}}</label>
+                                                <input id="UsernameAuditLog" type="text" name="UsernameAuditLog"
+                                                       class="k-textbox k-input k-input-md k-rounded-md k-input-solid w-100"
+                                                       [(ngModel)]="usernameAuditLog">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div *ngIf="advancedFiltersAreShown" class="row">
+                                        <div class="col-md-6 mb-5">
+                                            <div class="form-group">
+                                                <label class="form-label"
+                                                       for="ServiceName">{{"Service" | localize}}</label>
+                                                <input id="ServiceName" name="ServiceName" type="text"
+                                                       class="k-textbox k-input k-input-md k-rounded-md k-input-solid w-100"
+                                                       [(ngModel)]="serviceName">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-5">
+                                            <label class="form-label">{{"Duration" | localize}}</label>
+                                            <div class="input-group" style="width: 100% !important;">
+                                                <input type="text" name="MinExecutionDuration" only-number=""
+                                                       class="k-textbox k-input k-input-md k-rounded-md k-input-solid w-40"
+                                                       min="0" max="86400000" ng-minlength="0"
+                                                       ng-maxlength="8" [(ngModel)]="minExecutionDuration">
+                                                <span class="input-group-text justify-content-center w-20"
+                                                      style="height: 30px;">---</span>
+                                                <input type="text" name="MaxExecutionDuration" only-number=""
+                                                       class="k-textbox k-input k-input-md k-rounded-md k-input-solid w-40"
+                                                       min="0" max="86400000" ng-minlength="0"
+                                                       ng-maxlength="8" [(ngModel)]="maxExecutionDuration">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-5">
+                                            <div class="form-group">
+                                                <label class="form-label"
+                                                       for="MethodName">{{"Action" | localize}}</label>
+                                                <input id="MethodName" type="text" name="MethodName"
+                                                       class="k-textbox k-input k-input-md k-rounded-md k-input-solid w-100"
+                                                       [(ngModel)]="methodName">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-5">
+                                            <div class="form-group">
+                                                <label class="form-label"
+                                                       for="HasException">{{"ErrorState" | localize}}</label>
+                                                <kendo-dropdownlist
+                                                        id="HasException" name="HasException"
+                                                        valueField="value"
+                                                        textField="label"
+                                                        [defaultItem]="{value: '', label: l('All'), icon: 'fas fa-circle'}"
+                                                        [valuePrimitive]="true"
+                                                        [data]="HasExceptionData"
+                                                        [(ngModel)]="hasException">
+                                                    <ng-template kendoDropDownListValueTemplate let-dataItem>
+                                                    <span>
+                                                        <i class="{{dataItem.icon}} me-2"></i>
+                                                        {{ dataItem.label | localize}}
+                                                    </span>
+                                                    </ng-template>
+                                                    <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                                    <span class="d-flex flex-row-fluid flex-center justify-content-start">
+                                                        <i class="{{dataItem.icon}} me-2"></i>
+                                                        {{ dataItem.label | localize}}
+                                                    </span>
+                                                    </ng-template>
+                                                </kendo-dropdownlist>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 mb-5">
+                                            <div class="form-group">
+                                                <label class="form-label"
+                                                       for="BrowserInfo">{{"Browser" | localize}}</label>
+                                                <input id="BrowserInfo" type="text" name="BrowserInfo"
+                                                       class="k-textbox k-input k-input-md k-rounded-md k-input-solid w-100"
+                                                       [(ngModel)]="browserInfo">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-5">
+                                            <div class="form-group">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-sm-6">
+                                            <span class="clickable-item text-muted" *ngIf="!advancedFiltersAreShown"
+                                                  (click)="advancedFiltersAreShown=!advancedFiltersAreShown"><i
+                                                    class="fa fa-angle-down"></i>
+                                                {{"ShowAdvancedFilters" | localize}}</span>
+                                            <span class="clickable-item text-muted" *ngIf="advancedFiltersAreShown"
+                                                  (click)="advancedFiltersAreShown=!advancedFiltersAreShown"><i
+                                                    class="fa fa-angle-up"></i>
+                                                {{"HideAdvancedFilters" | localize}}</span>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="row align-items-center">
+                                <!--<Grid-Start>-->
+                                <div class="col-12" [busyIf]="operationLogsGridHelper.isLoading">
+                                    <kendo-grid #dataTableAuditLogs
+                                                [data]="operationLogsGridHelper.gridData"
+                                                [pageSize]="operationLogsGridHelper.state.take"
+                                                [skip]="operationLogsGridHelper.state.skip"
+                                                [sort]="operationLogsGridHelper.state.sort"
+                                                [sortable]="true"
+                                                [pageable]="operationLogsGridHelper.pagerSettings"
+                                                (dataStateChange)="getAuditLogs($event)"
+                                                [resizable]="operationLogsGridHelper.resizable"
+                                                [loading]="operationLogsGridHelper.isLoading"
+                                                style="height: auto;">
+                                        <kendo-grid-column
+                                                width="55" resizable="false"
+                                                [style]="{'overflow': 'visible'}">
+                                            <ng-template kendoGridCellTemplate let-dataItem>
+                                                <div class="d-flex align-items-center align-content-center">
+                                                    <button mat-icon-button (click)="showAuditLogDetails(dataItem)"
+                                                            class="mat-icon-button-mini">
+                                                        <i class="icon-l fad fa-search text-primary"
+                                                           [attr.aria-label]="l('Search')"></i>
+                                                    </button>
+                                                </div>
+                                            </ng-template>
+                                        </kendo-grid-column>
+                                        <kendo-grid-column width="40">
+                                            <ng-template kendoGridCellTemplate let-dataItem>
+                                                <div class="d-flex align-items-center">
+                                                    <span *ngIf="dataItem.exception" bsTooltip
+                                                          [attr.data-bs-toggle]="'tooltip'"
+                                                          [attr.data-bs-placement]="'top'"
+                                                          title="{{dataItem.exception}}">
+                                                        <i class="fa-solid fa-exclamation-triangle text-warning"></i>
+                                                    </span>
+                                                    <span *ngIf="!dataItem.exception">
+                                                        <i class="fa-solid fa-check-circle text-success"></i>
+                                                    </span>
+                                                </div>
+                                            </ng-template>
+                                        </kendo-grid-column>
+                                        <kendo-grid-column field="userName" title="{{'UserName' | localize}}"
+                                                           width="150">
+                                        </kendo-grid-column>
+                                        <kendo-grid-column field="serviceName" title="{{'Service' | localize}}"
+                                                           width="250">
+                                        </kendo-grid-column>
+                                        <kendo-grid-column field="methodName" title="{{'Action' | localize}}"
+                                                           width="250">
+                                        </kendo-grid-column>
+                                        <kendo-grid-column field="executionDuration"
+                                                           title="{{'Duration' | localize}}"
+                                                           width="100">
+                                        </kendo-grid-column>
+                                        <kendo-grid-column field="clientIpAddress"
+                                                           title="{{'IpAddress' | localize}}"
+                                                           width="150">
+                                        </kendo-grid-column>
+                                        <kendo-grid-column field="clientName" title="{{'Client' | localize}}"
+                                                           width="150">
+                                        </kendo-grid-column>
+                                        <kendo-grid-column field="browserInfo" title="{{'Browser' | localize}}"
+                                                           width="150">
+                                            <ng-template kendoGridCellTemplate let-dataItem>
+                                                <span
+                                                        title="{{dataItem.browserInfo}}">{{truncateStringWithPostfix(dataItem.browserInfo, 20)}}</span>
+                                            </ng-template>
+                                        </kendo-grid-column>
+                                        <kendo-grid-column field="executionTime" title="{{'Time' | localize}}"
+                                                           width="150">
+                                            <ng-template kendoGridCellTemplate let-dataItem>
+                                                {{ dataItem.executionTime | momentFormat:'L LT'}}
+                                            </ng-template>
+                                        </kendo-grid-column>
+                                    </kendo-grid>
+                                </div>
+                                <!--<Grid-End>-->
+                            </div>
+                        </div>
+                    </mat-tab>
+                    <mat-tab label="{{'ChangeLogs' | localize}}">
+                        <div class="p-7">
+                            <div class="row m-2">
+                                <div class="col-sm-12 text-right">
+
+                                    <button type="button" class="btn btn-sm btn-flex btn-light-primary fw-bolder" (click)="getEntityChanges()"><i
+                                            class="fa fa-sync"></i> {{"Refresh" | localize}}</button>
+                                </div>
+                            </div>
+                            <div class="form">
+                                <form #entityChangeFilterForm="ngForm" (ngSubmit)="getEntityChanges()">
+                                    <div class="row align-items-center mb-5">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="form-label"
+                                                       for="StartEndRangeEntityChange">{{"DateRange" | localize}}</label>
+                                                <kendo-daterange id="StartEndRangeEntityChange">
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <kendo-dateinput
+                                                                    name="StartEndRangeEntityChangeStart"
+                                                                    kendoDateRangeStartInput
+                                                                    [(ngModel)]="dateRange[0]">
+                                                            </kendo-dateinput>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <kendo-dateinput
+                                                                    name="StartEndRangeEntityChangeStartEnd"
+                                                                    kendoDateRangeEndInput
+                                                                    [(ngModel)]="dateRange[1]">
+                                                            </kendo-dateinput>
+                                                        </div>
+                                                    </div>
+                                                </kendo-daterange>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="form-label"
+                                                       for="UserNameEntityChange">{{"UserName" | localize}}</label>
+                                                <input id="UserNameEntityChange" type="text"
+                                                       name="UserNameEntityChange"
+                                                       class="k-textbox k-input k-input-md k-rounded-md k-input-solid w-100"
+                                                       [(ngModel)]="usernameEntityChange">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-5">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="form-label"
+                                                       for="EntityTypeFullName">{{"Object" | localize}}</label>
+
+                                                <select id="EntityTypeFullName" name="EntityTypeFullName"
+                                                        class="form-control" [(ngModel)]="entityTypeFullName">
+                                                    <option value=undefined selected="selected">{{"All" | localize}}
+                                                    </option>
+                                                    <option *ngFor="let objectType of objectTypes"
+                                                            [value]="objectType.value">{{objectType.name}}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="row align-items-center">
+                                <!--<Grid-Start>-->
+                                <div class="col-12" [busyIf]="entityChangesGridHelper.isLoading">
+                                    <kendo-grid #dataTableEntityChanges
+                                                [data]="entityChangesGridHelper.gridData"
+                                                [pageSize]="entityChangesGridHelper.state.take"
+                                                [skip]="entityChangesGridHelper.state.skip"
+                                                [sort]="entityChangesGridHelper.state.sort"
+                                                [sortable]="true"
+                                                [pageable]="entityChangesGridHelper.pagerSettings"
+                                                (dataStateChange)="getEntityChanges($event)"
+                                                [resizable]="entityChangesGridHelper.resizable"
+                                                [loading]="entityChangesGridHelper.isLoading"
+                                                style="height: auto;">
+                                        <kendo-grid-column width="55">
+                                            <ng-template kendoGridCellTemplate let-dataItem>
+                                                <div class="d-flex k-align-items-center k-align-content-center">
+                                                    <button class="btn btn-outline-primary btn-sm btn-icon"
+                                                            (click)="showEntityChangeDetails(dataItem)">
+                                                        <i class="la la-search" [attr.aria-label]="l('Search')"></i>
+                                                    </button>
+                                                </div>
+                                            </ng-template>
+                                        </kendo-grid-column>
+                                        <kendo-grid-column title="{{'Action' | localize}}" width="150">
+                                            <ng-template kendoGridCellTemplate let-dataItem>
+                                                    <span
+                                                            title="{{dataItem.changeTypeName}}">{{l(dataItem.changeTypeName)}}</span>
+                                            </ng-template>
+                                        </kendo-grid-column>
+                                        <kendo-grid-column field="entityTypeFullName"
+                                                           title="{{'Object' | localize}}" width="250">
+                                        </kendo-grid-column>
+                                        <kendo-grid-column field="userName" title="{{'UserName' | localize}}"
+                                                           width="150">
+                                        </kendo-grid-column>
+                                        <kendo-grid-column field="changeTime" title="{{'Time' | localize}}"
+                                                           width="150">
+                                            <ng-template kendoGridCellTemplate let-dataItem>
+                                                    <span>
+                                                        {{ dataItem.changeTime | momentFormat:'L LT'}}
+                                                    </span>
+                                            </ng-template>
+                                        </kendo-grid-column>
+                                    </kendo-grid>
+                                </div>
+                                <!--<Grid-End>-->
+                            </div>
+                        </div>
+                    </mat-tab>
+                </mat-tab-group>
+            </div>
+        </div>
+        <auditLogDetailModal #auditLogDetailModal></auditLogDetailModal>
+        <entityChangeDetailModal #entityChangeDetailModal></entityChangeDetailModal>
+    </div>
+
+</div>

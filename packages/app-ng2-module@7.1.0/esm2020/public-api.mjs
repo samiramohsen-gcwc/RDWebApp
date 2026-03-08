@@ -1,0 +1,8 @@
+/*
+ * Public API Surface of app-ng2-module
+ */
+export * from './lib/app.module';
+export * from './lib/services/';
+export * from './lib/interceptors/';
+export * from './lib/models/';
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoicHVibGljLWFwaS5qcyIsInNvdXJjZVJvb3QiOiIiLCJzb3VyY2VzIjpbIi4uLy4uLy4uL3Byb2plY3RzL2FwcC1uZzItbW9kdWxlL3NyYy9wdWJsaWMtYXBpLnRzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBOztHQUVHO0FBRUgsY0FBYyxrQkFBa0IsQ0FBQztBQUNqQyxjQUFjLGlCQUFpQixDQUFDO0FBQ2hDLGNBQWMscUJBQXFCLENBQUM7QUFDcEMsY0FBYyxlQUFlLENBQUMiLCJzb3VyY2VzQ29udGVudCI6WyIvKlxuICogUHVibGljIEFQSSBTdXJmYWNlIG9mIGFwcC1uZzItbW9kdWxlXG4gKi9cblxuZXhwb3J0ICogZnJvbSAnLi9saWIvYXBwLm1vZHVsZSc7XG5leHBvcnQgKiBmcm9tICcuL2xpYi9zZXJ2aWNlcy8nO1xuZXhwb3J0ICogZnJvbSAnLi9saWIvaW50ZXJjZXB0b3JzLyc7XG5leHBvcnQgKiBmcm9tICcuL2xpYi9tb2RlbHMvJztcbiJdfQ==

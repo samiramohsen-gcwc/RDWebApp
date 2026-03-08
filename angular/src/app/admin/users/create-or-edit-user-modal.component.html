@@ -1,0 +1,328 @@
+<ng-template #createOrEditModal>
+
+    <div class="d-flex flex-stack" mat-dialog-title>
+        <h4>
+            <span *ngIf="user.id">{{ 'EditUser' | localize }}: {{ user.userName }}</span>
+            <span *ngIf="!user.id">{{ 'CreateNewUser' | localize }}</span>
+        </h4>
+        <button type="button" class="btn btn-icon btn-sm h-20px w-20px" [attr.aria-label]="l('Close')"
+                (click)="close()">
+            <i aria-hidden="true" class="fa-duotone fa-times fs-2"></i>
+        </button>
+    </div>
+
+    <form *ngIf="active" #userForm="ngForm" novalidate (ngSubmit)="save()">
+
+        <div mat-dialog-content class="p-0">
+            <mat-tab-group dynamicHeight  #tabGroup>
+                <mat-tab [label]="'UserInformations' | localize">
+                    <div class="p-7" id="#user_basic_info">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0">
+                                <img src="{{ profilePicture }}"
+                                     width="128"
+                                     height="128"
+                                     class="img-thumbnail img-rounded"/>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <div class="row mb-3">
+                                    <div class="col-sm-6">
+                                        <label class="form-label" for="Name">{{ 'FirstName' | localize }} *</label>
+                                        <input id="Name"
+                                               #nameInput="ngModel"
+                                               class="form-control form-control-sm"
+                                               type="text"
+                                               name="Name"
+                                               [(ngModel)]="user.name"
+                                               required
+                                               maxlength="64"/>
+                                        <validation-messages [formCtrl]="nameInput"></validation-messages>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label" for="Surname">{{ 'Surname' | localize }} *</label>
+                                        <input id="Surname"
+                                               #surnameInput="ngModel"
+                                               type="text"
+                                               name="Surname"
+                                               class="form-control form-control-sm"
+                                               [(ngModel)]="user.surname"
+                                               required
+                                               maxlength="64"/>
+                                        <validation-messages [formCtrl]="surnameInput"></validation-messages>
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-sm-6">
+                                        <label class="form-label" for="EmailAddress">{{ 'EmailAddress' | localize }} *</label>
+                                        <input id="EmailAddress"
+                                               #emailAddressInput="ngModel"
+                                               type="email"
+                                               name="EmailAddress"
+                                               class="form-control form-control-sm"
+                                               [(ngModel)]="user.emailAddress"
+                                               required
+                                               maxlength="256"
+                                               email/>
+                                        <validation-messages [formCtrl]="emailAddressInput"></validation-messages>
+                                    </div>
+
+                                    <div class="col-sm-6">
+                                        <label class="form-label" for="PhoneNumber">{{ 'PhoneNumber' | localize }}</label>
+                                        <input id="PhoneNumber"
+                                               type="text"
+                                               name="PhoneNumber"
+                                               class="form-control form-control-sm"
+                                               [(ngModel)]="user.phoneNumber"
+                                               maxlength="32"/>
+                                    </div>
+                                </div>
+                              
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="UserName">{{ 'UserName' | localize }} *</label>
+                            <input id="UserName"
+                                   #userNameInput="ngModel"
+                                   type="text"
+                                   [disabled]="!canChangeUserName"
+                                   name="UserName"
+                                   class="form-control form-control-sm"
+                                   [(ngModel)]="user.userName"
+                                   required
+                                   maxlength="256"/>
+                            <span class="form-text text-muted" *ngIf="!canChangeUserName">
+                                    {{ 'CanNotChangeAdminUserName' | localize }}
+                                </span>
+                            <validation-messages [formCtrl]="userNameInput"></validation-messages>
+                        </div>
+                        <label class="form-check form-check-custom form-check-solid form-check-sm py-1">
+                            <input id="EditUser_SetRandomPassword"
+                                   type="checkbox"
+                                   name="SetRandomPassword"
+                                   [(ngModel)]="setRandomPassword"
+                                   class="form-check-input"/>
+                            <span class="form-check-label">
+                                    {{ 'SetRandomPassword' | localize }}
+                                </span>
+                        </label>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="mb-3" *ngIf="!setRandomPassword">
+                                    <div class="right">
+                                        <label class="form-label" for="Password">{{ 'Password' | localize }}</label>
+                                        <input id="Password"
+                                               type="password"
+                                               name="Password"
+                                               #Password="ngModel"
+                                               id="Password"
+                                               class="form-control form-control-sm"
+                                               [(ngModel)]="user.password"
+                                               [required]="!user.id && !setRandomPassword"
+                                               maxlength="32"
+                                               [requireDigit]="passwordComplexitySetting.requireDigit"
+                                               [requireLowercase]="passwordComplexitySetting.requireLowercase"
+                                               [requireUppercase]="passwordComplexitySetting.requireUppercase"
+                                               [requireNonAlphanumeric]="passwordComplexitySetting.requireNonAlphanumeric"
+                                               [requiredLength]="passwordComplexitySetting.requiredLength"
+                                               validateEqual="PasswordRepeat"
+                                               reverse="true"
+                                               autocomplete="new-password"/>
+                                    </div>
+                                </div>
+                                <div [hidden]="setRandomPassword || userForm.form.valid || userForm.form.pristine">
+                                    <ul class="help-block text-danger"
+                                        *ngIf="userForm.controls['Password'] && userForm.controls['Password'].errors">
+                                        <li [hidden]="!userForm.controls['Password'].errors.requireDigit">
+                                            {{ 'PasswordComplexity_RequireDigit_Hint' | localize }}
+                                        </li>
+                                        <li [hidden]="!userForm.controls['Password'].errors.requireLowercase">
+                                            {{ 'PasswordComplexity_RequireLowercase_Hint' | localize }}
+                                        </li>
+                                        <li [hidden]="!userForm.controls['Password'].errors.requireUppercase">
+                                            {{ 'PasswordComplexity_RequireUppercase_Hint' | localize }}
+                                        </li>
+                                        <li [hidden]="!userForm.controls['Password'].errors.requireNonAlphanumeric">
+                                            {{ 'PasswordComplexity_RequireNonAlphanumeric_Hint' | localize }}
+                                        </li>
+                                        <li [hidden]="!userForm.controls['Password'].errors.requiredLength">
+                                            {{
+                                            'PasswordComplexity_RequiredLength_Hint'
+                                                | localize: passwordComplexitySetting.requiredLength
+                                            }}
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-3" *ngIf="!setRandomPassword">
+                                    <div class="right">
+                                        <label class="form-label"
+                                               for="PasswordRepeat">{{ 'PasswordRepeat' | localize }}</label>
+                                        <input id="PasswordRepeat"
+                                               type="password"
+                                               name="PasswordRepeat"
+                                               #PasswordRepeat="ngModel"
+                                               class="form-control form-control-sm"
+                                               [(ngModel)]="userPasswordRepeat"
+                                               [required]="!user.id && !setRandomPassword"
+                                               maxlength="32"
+                                               [requireDigit]="passwordComplexitySetting.requireDigit"
+                                               [requireLowercase]="passwordComplexitySetting.requireLowercase"
+                                               [requireUppercase]="passwordComplexitySetting.requireUppercase"
+                                               [requireNonAlphanumeric]="passwordComplexitySetting.requireNonAlphanumeric"
+                                               [requiredLength]="passwordComplexitySetting.requiredLength"
+                                               validateEqual="Password"
+                                               reverse="false"
+                                               autocomplete="new-password"/>
+                                    </div>
+                                </div>
+                                <div [hidden]="setRandomPassword || userForm.form.valid || userForm.form.pristine">
+                                    <ul
+                                            class="help-block text-danger"
+                                            *ngIf="userForm.controls['PasswordRepeat'] && userForm.controls['PasswordRepeat'].errors">
+                                        <li [hidden]="!userForm.controls['PasswordRepeat'].errors.requireDigit">
+                                            {{ 'PasswordComplexity_RequireDigit_Hint' | localize }}
+                                        </li>
+                                        <li [hidden]="!userForm.controls['PasswordRepeat'].errors.requireLowercase">
+                                            {{ 'PasswordComplexity_RequireLowercase_Hint' | localize }}
+                                        </li>
+                                        <li [hidden]="!userForm.controls['PasswordRepeat'].errors.requireUppercase">
+                                            {{ 'PasswordComplexity_RequireUppercase_Hint' | localize }}
+                                        </li>
+                                        <li [hidden]="!userForm.controls['PasswordRepeat'].errors.requireNonAlphanumeric">
+                                            {{ 'PasswordComplexity_RequireNonAlphanumeric_Hint' | localize }}
+                                        </li>
+                                        <li [hidden]="!userForm.controls['PasswordRepeat'].errors.requiredLength">
+                                            {{
+                                            'PasswordComplexity_RequiredLength_Hint'
+                                                | localize: passwordComplexitySetting.requiredLength
+                                            }}
+                                        </li>
+                                        <li [hidden]="userForm.controls['PasswordRepeat'].valid">
+                                            {{ 'PasswordsDontMatch' | localize }}
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <label class="form-check form-check-custom form-check-solid form-check-sm py-1">
+                            <input id="EditUser_ShouldChangePasswordOnNextLogin"
+                                   type="checkbox"
+                                   name="ShouldChangePasswordOnNextLogin"
+                                   [(ngModel)]="user.shouldChangePasswordOnNextLogin"
+                                   class="form-check-input"/>
+                            <span class="form-check-label">
+                                    {{ 'ShouldChangePasswordOnNextLogin' | localize }}
+                                </span>
+                        </label>
+                        <span class="form-text text-muted" *ngIf="!isSMTPSettingsProvided()">
+                                {{ 'SMTPSettingsNotProvidedWarningText' | localize }}
+                            </span>
+                        <label class="form-check form-check-custom form-check-solid form-check-sm py-1"
+                               [class.checkbox-disabled]="!isSMTPSettingsProvided()">
+                            <input
+                                    id="EditUser_SendActivationEmail"
+                                    type="checkbox"
+                                    name="SendActivationEmail"
+                                    [(ngModel)]="sendActivationEmail"
+                                    class="form-check-input"
+                                    [disabled]="!isSMTPSettingsProvided()"/>
+                            <span class="form-check-label">
+                                    {{ 'SendActivationEmail' | localize }}
+                                </span>
+                        </label>
+                        <label class="form-check form-check-custom form-check-solid form-check-sm py-1">
+                            <input
+                                    id="EditUser_IsActive"
+                                    type="checkbox"
+                                    name="IsActive"
+                                    [(ngModel)]="user.isActive"
+                                    class="form-check-input"/>
+                            <span class="form-check-label">
+                                    {{ 'Active' | localize }}
+                                </span>
+                        </label>
+                        <label class="form-check form-check-custom form-check-solid form-check-sm py-1"
+                               *ngIf="isTwoFactorEnabled">
+                            <input
+                                    id="EditUser_IsTwoFactorEnabled"
+                                    type="checkbox"
+                                    name="IsTwoFactorEnabled"
+                                    [(ngModel)]="user.isTwoFactorEnabled"
+                                    class="form-check-input"/>
+                            <span class="form-check-label">
+                                    {{ 'IsTwoFactorEnabled' | localize }}
+                                </span>
+                        </label>
+                        <label class="form-check form-check-custom form-check-solid form-check-sm py-1"
+                               *ngIf="isLockoutEnabled">
+                            <input id="EditUser_IsLockoutEnabled"
+                                   type="checkbox"
+                                   name="IsLockoutEnabled"
+                                   [(ngModel)]="user.isLockoutEnabled"
+                                   class="form-check-input"/>
+                            <span class="form-check-label">
+                                    {{ 'IsLockoutEnabled' | localize }}
+                                </span>
+                        </label>
+                    </div>
+                </mat-tab>
+                <mat-tab>
+                    <ng-template mat-tab-label>
+                        {{'Roles' | localize}}
+                        <span class="badge badge-success assigned-role-count ms-2">
+                            {{ getAssignedRoleCount() }}
+                        </span>
+                    </ng-template>
+                    <div class="p-7">
+                        <div class="row" *ngFor="let role of roles">
+                            <div class="col-lg-12">
+                                <label class="form-check form-check-custom form-check-solid form-check-sm py-1">
+                                    <input
+                                            id="EditUser_{{ role.roleName }}"
+                                            type="checkbox"
+                                            name="{{ role.roleName }}"
+                                            [(ngModel)]="role.isAssigned"
+                                            [disabled]="role.inheritedFromOrganizationUnit"
+                                            class="form-check-input"/>
+                                    <span class="form-check-label">
+                                            {{ role.roleDisplayName }}
+                                        <small *ngIf="role.inheritedFromOrganizationUnit">
+                                                ({{ 'RoleIsInheritedFromOrganizationUnit' | localize }})
+                                            </small>
+                                        </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </mat-tab>
+                <mat-tab [label]="'OrganizationUnits' | localize">
+                    <div class="p-7">
+                        <organization-unit-tree
+                                [cascadeSelectEnabled]="false"
+                                #organizationUnitTree>
+                        </organization-unit-tree>
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </div>
+        <div mat-dialog-actions>
+            <button [disabled]="saving"
+                    type="button"
+                    class="btn btn-sm btn-flex btn-light-primary fw-bolder"
+                    (click)="close()">
+                {{ 'Cancel' | localize }}
+            </button>
+            <button type="submit"
+                    class="btn btn-sm btn-flex btn-light-primary fw-bolder"
+                    [disabled]="!userForm.form.valid"
+                    [buttonBusy]="saving"
+                    [busyText]="l('SavingWithThreeDot')">
+                <i class="fa-duotone fa-save fs-2"></i>
+                <span>{{ 'Save' | localize }}</span>
+            </button>
+        </div>
+    </form>
+</ng-template>
